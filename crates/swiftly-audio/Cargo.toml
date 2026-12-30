@@ -1,0 +1,34 @@
+[package]
+name = "swiftly-audio"
+description = "Audio engine of the Swiftly Music core: HTTP range source, Symphonia decode, one continuous gapless PCM stream across tracks, seek by epoch, behind the AudioEngine seam; platforms only add a thin PCM sink"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["opus", "net"]
+# Opus through libopus (BSD-3-Clause, compiled and linked statically from source by `opusic-sys`).
+opus = ["dep:symphonia-adapter-libopus"]
+# Range fetching through the core's HTTP transport (`swiftly-net`, reqwest + rustls).
+net = ["dep:swiftly-net", "dep:tokio"]
+# Test hooks for simulator proofs (`SWIFTLY_STALE_SEEK_REPORT_MS`); never in a release core.
+test-hooks = []
+
+[dependencies]
+swiftly-queue = { path = "../swiftly-queue" }
+swiftly-net = { path = "../swiftly-net", default-features = false, optional = true }
+symphonia = { version = "0.6", default-features = false, features = ["flac", "alac", "mp3", "aac", "isomp4", "vorbis", "ogg", "wav", "aiff", "pcm", "mkv", "id3v2", "id3v1"] }
+symphonia-adapter-libopus = { version = "0.3", optional = true }
+rtrb = "0.4"
+tokio = { version = "1", features = ["rt", "time"], optional = true }
+workspace-hack = { version = "0.1", path = "../../workspace-hack" }
+
+[dev-dependencies]
+proptest = "1"
+swiftly-net = { path = "../swiftly-net" }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "macros", "time"] }
+
+[lints]
+workspace = true

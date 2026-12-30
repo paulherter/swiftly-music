@@ -1,0 +1,264 @@
+# The project for Swiftly Music builds only: project.yml plus the Music targets, their schemes and the Music Rust core package.
+# Cut out of project.yml so the Player (iOS, tvOS, store, snapshot) needs no Music framework: SwiftPM resolves every package
+# of a project for every scheme and stops while a git-ignored binary framework is missing.
+# Switch: SWIFTLY_MUSIC=1 Werkzeuge/xcodegen-sync.sh   (the Music core: SWIFTLY_CORE=music Werkzeuge/apple-core-remote-musik.sh)
+include:
+  - project.yml
+packages:
+  # The Music Rust core (Swiftly Music only). Its binary framework is git-ignored:
+  # `SWIFTLY_CORE=music Werkzeuge/apple-core-remote.sh` builds it, before `xcodegen generate`.
+  SwiftlyMusicCore:
+    path: Packages/SwiftlyMusicCore
+targets:
+  # **Swiftly Music for iPhone**, next to the Player in this project. It reuses Player files by
+  # path, an explicit list and never all of `Sources/Shared`, so the target
+  # pulls in neither `AppModel`, the playback engines nor VLCKit. Files that
+  # reach the Rust core import `SwiftlyMusicCore` under `SWIFTLY_MUSIC`.
+  # Music's own sources live in `Sources/Music`.
+  SwiftlyMusic-iOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/Music/Shared
+      - path: Sources/Music/iOS
+        excludes:
+          - SwiftlyMusic.entitlements
+          - SwiftlyMusicCarPlay.entitlements
+      # Player files, unchanged except for the core import line.
+      - path: Sources/Shared/Tokens.generated.swift
+      - path: Sources/Shared/Colors.swift
+      - path: Sources/Shared/AppFont.swift
+      - path: Sources/Shared/Motion.swift
+      - path: Sources/Shared/SVGPath.swift
+      - path: Sources/Shared/Marks.swift
+      - path: Sources/Shared/ChapterMask.swift
+      - path: Sources/Shared/AppLog.swift
+      - path: Sources/Shared/AppIcon.swift
+      - path: Sources/Shared/Keychain.swift
+      - path: Sources/Shared/LookStore.swift
+      # The support: purchase, the note between the two apps, what the page shows.
+      - path: Sources/Shared/SupportModel.swift
+      - path: Sources/Shared/PassedOn.swift
+      # Connecting devices: the Player's pages; empty without the switch `SWIFTLY_SHARE_FLAG`.
+      - path: Sources/Shared/ShareRun.swift
+      - path: Sources/Shared/Share.xcstrings
+      - path: Sources/iOS/ShareViews.swift
+      - path: Sources/iOS/ReceiveRun.swift
+      - path: Sources/Shared/SupportLooks.swift
+      # The looks page and winter's snow.
+      - path: Sources/Shared/LookAccentDots.swift
+      - path: Sources/Shared/SnowFall.swift
+      - path: Sources/Shared/NetworkImage.swift
+      - path: Sources/Shared/Picture.swift
+      - path: Sources/Shared/InTravel.swift
+      - path: Sources/Shared/SoftShadow.swift
+      - path: Sources/Shared/Transitions.swift
+      - path: Sources/Shared/Style.swift
+      - path: Sources/Shared/StyleMusic.swift
+      # The title page of the Player: album, playlist and artist pages are the same frame.
+      - path: Sources/Shared/SeriesPageFrame.swift
+      - path: Sources/Shared/TitlePageParts.swift
+      - path: Sources/Shared/WindowButtons.swift
+      # The fold with the own headers (sign-in and settings).
+      - path: Sources/Shared/HeaderRow.swift
+      - path: Sources/Shared/AdvancedSection.swift
+      - path: Sources/Shared/ButtonLook.swift
+      - path: Sources/Shared/AppParts.swift
+      - path: Sources/Shared/RowApp.swift
+      - path: Sources/Shared/RedesignFlags.swift
+      - path: Sources/Shared/ImageTone.swift
+      - path: Sources/Shared/ImageMood.swift
+      - path: Sources/Shared/SettingRows.swift
+      - path: Sources/Shared/Loader.swift
+      # The ground, springs and timing of the question at launch ("Wer hört?").
+      - path: Sources/Shared/LaunchEntrance.swift
+      - path: Sources/Shared/RecentSearchesHeader.swift
+      - path: Sources/Shared/PostTop.swift
+      - path: Sources/Shared/Localizable.xcstrings
+      # Music's own InfoPlist.xcstrings comes with Sources/Music/Shared; the Player's would name the app "Swiftly".
+      - path: Sources/Shared/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Sources/iOS/IconMap.swift
+      - path: Sources/iOS/Icons.xcassets
+      - path: Sources/iOS/AirPlayArea.swift
+      - path: Sources/iOS/NavSwipeBack.swift
+      - path: Sources/iOS/Fonts/InterVariable.ttf
+        buildPhase: resources
+      # The two columns of the Player's profile, and its licence pages with the texts they show.
+      - path: Sources/Shared/ProfileColumns.swift
+      - path: Sources/Shared/Licenses.swift
+      - path: Sources/Shared/LicensesView.swift
+      - path: LICENSES
+        type: folder
+    dependencies:
+      # The Music Rust core (the Player's SwiftlyCore is not linked).
+      - package: SwiftlyMusicCore
+      - package: SwiftlyDesign
+      # Transitional link (plan section 1): Colors, NetworkImage and Picture still read
+      # AvComputation, ImageStoreKey and Look from here. Dropped in step R8.
+      - package: JellyfinKit
+    info:
+      path: Sources/Music/iOS/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: en
+        CFBundleDisplayName: Swiftly Music
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        # The link of a scanned code (`swiftlymusic://t#…`, from the page /t/music). Without the switch `SWIFTLY_SHARE_FLAG`
+        # the app only comes to the front.
+        CFBundleURLTypes:
+          - CFBundleURLName: de.paulherter.swiftly.music
+            CFBundleURLSchemes:
+              - swiftlymusic
+        # The Mac App Store asks for it; the iPhone takes its category from the store page.
+        LSApplicationCategoryType: public.app-category.music
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        SwiftlyCommit: $(SWIFTLY_COMMIT)
+        # The Mac app outside the App Store (Werkzeuge/mac-dmg-music.sh); empty in every store build.
+        SwiftlyDirectBuild: $(SWIFTLY_DIRECT_FLAG)
+        # Only a colour, so no white flash; there is no launch curtain and no wordmark.
+        UILaunchScreen:
+          UIColorName: StartBackground
+        UIAppFonts:
+          - InterVariable.ttf
+        # iPhone: portrait only.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        # iPad: all four orientations.
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # The whole app is dark, system menus and the output picker too.
+        UIUserInterfaceStyle: Dark
+        # Music keeps playing with the screen off.
+        UIBackgroundModes:
+          - audio
+        # Without this key iOS caps the app at 60 Hz (same reason as the Player).
+        CADisableMinimumFrameDurationOnPhone: true
+        # Self-hosted servers have no address at build time (same reason as the Player;
+        # only this one key, NSAllowsLocalNetworking would switch it off).
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSLocalNetworkUsageDescription: Swiftly Music looks for your music server and
+          your Sonos speakers on your home network. Without this, the app cannot reach a
+          server at an address like 192.168.1.5 or play on a speaker.
+        # Sonos speakers announce themselves over Bonjour.
+        NSBonjourServices:
+          - _sonos._tcp
+        ITSAppUsesNonExemptEncryption: false
+        # Tips restore the supporter status from the purchase history (consumables).
+        SKIncludeConsumableInAppPurchaseHistory: true
+        # CarPlay (audio): the car's scene. The phone's window scene stays the SwiftUI default. Without the
+        # `com.apple.developer.carplay-audio` entitlement the system never connects this scene (see CODE_SIGN_ENTITLEMENTS below).
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+          UISceneConfigurations:
+            CPTemplateApplicationSceneSessionRoleApplication:
+              - UISceneConfigurationName: CarPlay
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).CarPlaySceneDelegate
+    settings:
+      base:
+        PRODUCT_NAME: SwiftlyMusic
+        PRODUCT_BUNDLE_IDENTIFIER: de.paulherter.swiftly.music
+        TARGETED_DEVICE_FAMILY: "1,2"
+        # Own counting, independent of the Player.
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "17"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # The icons of the looks (`Look.iconName`, `Looks.xcassets`), as in the Player with Music's own mark.
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "AppIcon-NeonNight AppIcon-Halloween AppIcon-Winter AppIcon-LookSunset AppIcon-LookAurora AppIcon-LookIce AppIcon-LookEmber AppIcon-LookGold AppIcon-LookEmerald AppIcon-LookSilver"
+        # Connecting devices is off: SWIFTLY_SHARE_FLAG=SWIFTLY_SHARE, with a Music core built with the feature `share`.
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SWIFTLY_MUSIC $(SWIFTLY_SHARE_FLAG)"
+        SHARE_LEFT_OUT_: Share.xcstrings
+        SHARE_LEFT_OUT_SWIFTLY_SHARE: ""
+        EXCLUDED_SOURCE_FILE_NAMES: "$(SHARE_LEFT_OUT_$(SWIFTLY_SHARE_FLAG))"
+        # Keychain access groups: Music's own first, then the Player's (supporter item).
+        CODE_SIGN_ENTITLEMENTS: Sources/Music/iOS/SwiftlyMusic.entitlements
+        # A device build with a named profile: SWIFTLY_MUSIC_SIGN=Manual SWIFTLY_MUSIC_PROFILE="<name>". On this target only, the packages take none.
+        "CODE_SIGN_STYLE[sdk=iphoneos*]": "$(SWIFTLY_MUSIC_SIGN:default=Automatic)"
+        "PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]": "$(SWIFTLY_MUSIC_PROFILE)"
+        "CODE_SIGN_IDENTITY[sdk=iphoneos*]": "$(SWIFTLY_MUSIC_IDENTITY:default=Apple Development)"
+        # **CarPlay audio, simulator only.** `com.apple.developer.carplay-audio` is granted by Apple per App ID (a request,
+        # not a switch): a device build that asks for it fails to sign with a profile that lacks it. The simulator signs
+        # ad hoc and needs no profile, so only it gets the entitlement (`SwiftlyMusicCarPlay.entitlements`). When Apple
+        # has granted it, point the device build at that file too (drop this line) and regenerate the profile.
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": Sources/Music/iOS/SwiftlyMusicCarPlay.entitlements
+      configs:
+        # The picture of the DEBUG stand-in player stays out of every build for people.
+        Release:
+          EXCLUDED_SOURCE_FILE_NAMES: "DebugCover.png $(SHARE_LEFT_OUT_$(SWIFTLY_SHARE_FLAG))"
+
+  # **Swiftly Music UI tests** (`MusicUITests/`): the DEBUG app signed in to the public demo server; checks the
+  # accessibility tree, persistence and Reduce Motion of the Wiedergabe sheet.
+  SwiftlyMusic-iOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: MusicUITests
+        optional: true # the running-app tests are not part of the public tree
+    dependencies:
+      - target: SwiftlyMusic-iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.paulherter.swiftly.music.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_NSPrincipalClass: MusicRunLog # RunLog.swift: logs start/end and time limits of every test
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+
+  # **Swiftly Music neighbour snapshots (gate C2)**: hosted in the Music iOS app, renders its pages offscreen into
+  # build/gates/ios (`Werkzeuge/gates/run-ios-snapshots.sh`, compared by `Werkzeuge/gates/neighbour-diff.swift`).
+  SwiftlyMusicGates-iOS:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/GatesMusicIOS
+        optional: true
+      # iOS only, so the package's own tests on the Mac skip it.
+      - path: Packages/SwiftlyDesign/Tests/SwiftlyDesignTests/PlayerCoverLeaveTests.swift
+    dependencies:
+      - target: SwiftlyMusic-iOS
+      - package: SwiftlyMusicCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.paulherter.swiftly.music.gates
+        # The app's PRODUCT_NAME is SwiftlyMusic (its module too), so XcodeGen's default host path would be wrong.
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/SwiftlyMusic.app/SwiftlyMusic"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) $(SWIFTLY_SHARE_FLAG)"
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+
+schemes:
+  SwiftlyMusic-iOS:
+    build:
+      targets:
+        SwiftlyMusic-iOS: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - SwiftlyMusic-iOSUITests
+    archive:
+      config: Release
+  SwiftlyMusicUI-iOS:
+    build:
+      targets:
+        SwiftlyMusic-iOS: all
+        SwiftlyMusic-iOSUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - SwiftlyMusic-iOSUITests
+  SwiftlyMusicGates-iOS:
+    build:
+      targets:
+        SwiftlyMusic-iOS: all
+        SwiftlyMusicGates-iOS: [test]
+    test:
+      config: Debug
+      targets:
+        - SwiftlyMusicGates-iOS

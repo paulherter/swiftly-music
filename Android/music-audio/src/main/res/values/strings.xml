@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Name of the notification channel when the player is not there to give it. -->
+    <string name="music_channel">Music</string>
+</resources>

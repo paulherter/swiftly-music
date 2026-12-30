@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The Mac app outside the App Store (Werkzeuge/mac-dmg-music.sh): the sandbox and the keychain groups of the store app,
+	     so accounts and downloads are there after a switch between the two. The script puts these in as they are: the team's
+	     prefix is written out. -->
+	<key>com.apple.application-identifier</key>
+	<string>63L6TSM2Y9.de.paulherter.swiftly.music</string>
+	<key>com.apple.developer.team-identifier</key>
+	<string>63L6TSM2Y9</string>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>63L6TSM2Y9.de.paulherter.swiftly.music</string>
+		<string>63L6TSM2Y9.de.paulherter.swiftly</string>
+	</array>
+</dict>
+</plist>

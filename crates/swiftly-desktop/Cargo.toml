@@ -1,0 +1,146 @@
+[package]
+name = "swiftly-desktop"
+description = "Windows, Linux and Mac window shell of the shared Swiftly Rust UI, with the gate G1 demo"
+version = "1.2.0" # = MARKETING_VERSION in project.yml (tests/version_source.rs checks it)
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "swiftly-desktop"
+path = "src/main.rs"
+required-features = ["window"]
+
+[features]
+default = ["window", "supporter-key"]
+# The winit window (`app`, the binary). The iOS/tvOS shell turns it off: winit has no tvOS backend.
+window = ["dep:winit", "dep:accesskit_winit"]
+# The supporter-key entry of the direct Windows and Linux build (the offline check of the support core). The iOS and
+# tvOS shells turn the default features off and never carry it.
+supporter-key = ["swiftly-support/supporter-key"]
+# Proof builds only, never shipped: keys signed with the TEST key count, so the accepted state can be shown in the
+# running app. Off by default.
+test-support-key = ["supporter-key"]
+# This device can get the support from another one (QR code and short code). Off: nothing of it is compiled in. A release
+# build with it needs the real public key (compile-time lock in `swiftly-licence/src/target.rs`).
+share = ["supporter-key", "swiftly-licence/give", "swiftly-licence/receive", "swiftly-licence/web-purchase", "swiftly-l10n/share-receive", "dep:qrcodegen"]
+# Real video under the player screen through libmpv (loaded at run time).
+test-hooks = ["swiftly-uniffi/test-hooks", "swiftly-net/test-hooks"]
+mpv = ["dep:swiftly-player-surface", "swiftly-player-surface/mpv"]
+
+[dependencies]
+swiftly-atomic = { path = "../swiftly-atomic" }
+swiftly-player-surface = { path = "../swiftly-player-surface", optional = true }
+swiftly-ui = { path = "../swiftly-ui" }
+swiftly-render = { path = "../swiftly-render" }
+swiftly-layout = { path = "../swiftly-layout" }
+swiftly-motion = { path = "../swiftly-motion" }
+swiftly-design = { path = "../swiftly-design" }
+swiftly-images = { path = "../swiftly-images" }
+# The window icon picture (the same PNG decoder the image stack uses); MIT OR Apache-2.0.
+png = "0.18"
+swiftly-text = { path = "../swiftly-text" }
+# The home screen is driven by the real HomeVm over a scripted (mock) server.
+swiftly-vm = { path = "../swiftly-vm" }
+swiftly-uniffi = { path = "../swiftly-uniffi" }
+swiftly-livetv = { path = "../swiftly-livetv" }
+swiftly-cache = { path = "../swiftly-cache" }
+swiftly-net = { path = "../swiftly-net" }
+swiftly-accounts = { path = "../swiftly-accounts" }
+swiftly-seerr = { path = "../swiftly-seerr" }
+swiftly-library = { path = "../swiftly-library" }
+# The support page texts (the key and the website link) are in this crate's sources whatever the feature says, so the
+# catalogue always carries the direct distribution's texts here; only the Play core of `swiftly-uniffi` leaves them out.
+swiftly-l10n = { path = "../swiftly-l10n", features = ["supporter-key"] }
+swiftly-settings = { path = "../swiftly-settings" }
+swiftly-support = { path = "../swiftly-support" }
+swiftly-licence = { path = "../swiftly-licence" }
+swiftly-runtime = { path = "../swiftly-runtime" }
+qrcodegen = { version = "1.8", optional = true }
+swiftly-downloads = { path = "../swiftly-downloads" }
+swiftly-model = { path = "../swiftly-model" }
+swiftly-playback = { path = "../swiftly-playback" }
+swiftly-sync = { path = "../swiftly-sync" }
+swiftly-rules = { path = "../swiftly-rules" }
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+# reqwest needs a tokio reactor; the real transport runs its requests on this runtime from any executor.
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+# The file downloads (Range resume) run on that runtime.
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+swiftly-jellyfin = { path = "../swiftly-jellyfin", default-features = false }
+swiftly-plex = { path = "../swiftly-plex" }
+futures-executor = { version = "0.3", features = ["thread-pool"] }
+futures-util = { version = "0.3", default-features = false, features = ["alloc", "std", "async-await-macro"] }
+# Window and input: pinned to the latest 0.30 (0.31 is still a beta); Apache-2.0.
+winit = { version = "=0.30.13", optional = true }
+# Screen readers: the tree (accesskit) and its winit adapter (UI Automation, AT-SPI); MIT OR Apache-2.0.
+accesskit = "=0.25.2"
+accesskit_winit = { version = "=0.34.2", default-features = false, features = ["rwh_06", "accesskit_unix", "async-io"], optional = true }
+# Same wgpu as swiftly-render (exact pin there); only the types are used here.
+wgpu = { version = "=30.0.1", default-features = false, features = ["std", "parking_lot", "wgsl", "metal", "vulkan", "gles", "dx12"] }
+# Blocks on the adapter and device futures; MIT OR Apache-2.0.
+pollster = "1.0.1"
+workspace-hack = { version = "0.1", path = "../../workspace-hack" }
+
+# The control channel's WebSocket (MIT); not on the mobile shells, which have their own.
+[target.'cfg(not(any(target_os = "android", target_os = "ios", target_os = "tvos")))'.dependencies]
+tungstenite = { version = "0.30", default-features = false, features = ["handshake", "rustls-tls-native-roots"] }
+# The socket honours the app's own certificate options (extra CA, accepted hosts); same versions as tungstenite uses.
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
+rustls-native-certs = "0.8"
+rustls-pki-types = "1"
+
+# The wss tests make their certificates at run time (authority, signed leaf, self-signed); MIT OR Apache-2.0, aws-lc-rs
+# like rustls above.
+[dev-dependencies]
+swiftly-test-support = { path = "../swiftly-test-support" }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "aws_lc_rs", "pem"] }
+
+# The exe's icon and details resource, used when the TARGET is Windows (also when cross-compiling from Linux); MIT.
+[build-dependencies]
+embed-resource = "3"
+
+# Same lints as the workspace, except that unsafe is denied (not forbidden) so `win_backdrop` can set the window class brush.
+[lints.rust]
+unsafe_code = "deny"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(swiftly_loom)"] }
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+clone_on_ref_ptr = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+await_holding_refcell_ref = "deny"
+await_holding_lock = "deny"
+
+# Platform secret stores: Keychain on macOS, Credential Manager on Windows. Linux uses the 0600 file fallback
+# (Secret Service needs libdbus on the build machine).
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", default-features = false, features = ["apple-native"] }
+# System media controls (Windows SMTC, Linux MPRIS over pure-Rust zbus, no libdbus); MIT.
+[target.'cfg(target_os = "windows")'.dependencies]
+# The same version wgpu-hal uses: the video images of the GPU path are made on its Vulkan device; MIT OR Apache-2.0.
+ash = { version = "0.38", default-features = false }
+souvlaki = { version = "0.9", default-features = false }
+keyring = { version = "3", default-features = false, features = ["windows-native"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_Storage_FileSystem", "Win32_System_Console", "Win32_UI_Shell", "Win32_UI_Shell_PropertiesSystem", "Win32_UI_WindowsAndMessaging", "Win32_System_SystemInformation", "Win32_System_Time", "Win32_Security_Credentials", "Win32_Security_Cryptography", "Win32_System_Power", "Win32_System_Threading"] }
+[target.'cfg(target_os = "linux")'.dependencies]
+# Text paste from the running Wayland or X11 session, even on systems without clipboard CLI tools.
+arboard = { version = "3.7", default-features = false, features = ["wayland-data-control"] }
+
+[target.'cfg(all(unix, not(any(target_os = "macos", target_os = "ios", target_os = "android"))))'.dependencies]
+souvlaki = { version = "0.9", default-features = false, features = ["use_zbus"] }
+# Keeps the screen on while a title plays: the XDG inhibit portal, else org.freedesktop.ScreenSaver (the zbus souvlaki uses); MIT.
+zbus = "5"
+# The window icon through xdg-toplevel-icon-v1 (winit 0.30 has no icon on Wayland); the same versions winit uses; MIT.
+wayland-client = "0.31"
+wayland-backend = { version = "0.3", features = ["client_system"] }
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+# The window's shadow under KDE (org_kde_kwin_shadow), already in the tree through winit; MIT.
+wayland-protocols-plasma = { version = "0.3", features = ["client"] }

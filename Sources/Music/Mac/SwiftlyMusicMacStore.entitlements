@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The Mac App Store needs the sandbox (as the Player's Mac app). -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<!-- The page behind the code of a connected device (/t/music). -->
+		<string>applinks:swiftlyplayer.com</string>
+	</array>
+	<key>keychain-access-groups</key>
+	<array>
+		<!-- As on the iPhone: Music's own first, then the Player's for the shared supporter item. -->
+		<string>$(AppIdentifierPrefix)de.paulherter.swiftly.music</string>
+		<string>$(AppIdentifierPrefix)de.paulherter.swiftly</string>
+	</array>
+</dict>
+</plist>

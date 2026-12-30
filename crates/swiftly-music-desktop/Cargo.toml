@@ -1,0 +1,82 @@
+[package]
+name = "swiftly-music-desktop"
+description = "Swiftly Music for Windows and Linux: the window, the pages and the host wiring over the shared music core"
+version = "1.0.0" # = MARKETING_VERSION in project-music.yml
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "swiftly-music"
+path = "src/main.rs"
+
+[features]
+# The support window with the code for the phone and the ways to it, as the Player's feature of the same name. Off: nobody meets
+# a way that leads nowhere.
+share = ["swiftly-desktop/share", "dep:swiftly-licence"]
+
+[dependencies]
+# The music core: view models, accounts, engine, output device and media keys.
+swiftly-music-vm = { path = "../swiftly-music-vm" }
+swiftly-music = { path = "../swiftly-music" }
+swiftly-audio = { path = "../swiftly-audio", default-features = false, features = ["net", "opus"] }
+swiftly-audio-out = { path = "../swiftly-audio-out" }
+swiftly-queue = { path = "../swiftly-queue" }
+swiftly-accounts = { path = "../swiftly-accounts" }
+swiftly-settings = { path = "../swiftly-settings" }
+# The looks and their seasons, and the check of a supporter key the Player keeps on this computer.
+swiftly-support = { path = "../swiftly-support", features = ["supporter-key"] }
+swiftly-net = { path = "../swiftly-net" }
+# The support that comes from another device: this app's one receiver.
+swiftly-licence = { path = "../swiftly-licence", optional = true }
+# The rules for the headers a user sends along to a gateway in front of the server.
+swiftly-jellyfin = { path = "../swiftly-jellyfin", default-features = false }
+swiftly-runtime = { path = "../swiftly-runtime" }
+swiftly-l10n = { path = "../swiftly-l10n" }
+# The interface: the toolkit, and from the Player's desktop app the parts that are the same for both apps (image hub,
+# caption strip, form fields, input method, screen reader bridge, folders, secrets).
+swiftly-desktop = { path = "../swiftly-desktop", default-features = false, features = ["window"] }
+swiftly-ui = { path = "../swiftly-ui" }
+swiftly-layout = { path = "../swiftly-layout" }
+swiftly-render = { path = "../swiftly-render" }
+swiftly-text = { path = "../swiftly-text" }
+swiftly-motion = { path = "../swiftly-motion" }
+swiftly-design = { path = "../swiftly-design" }
+swiftly-images = { path = "../swiftly-images" }
+swiftly-vm = { path = "../swiftly-vm" }
+swiftly-downloads = { path = "../swiftly-downloads" }
+# Reads a song to the disk chunk by chunk.
+futures-util = { version = "0.3", default-features = false, features = ["alloc", "std"] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+png = "0.18"
+# Window, input and screen reader: the versions swiftly-desktop pins.
+winit = "=0.30.13"
+accesskit = "=0.25.2"
+accesskit_winit = { version = "=0.34.2", default-features = false, features = ["rwh_06", "accesskit_unix", "async-io"] }
+wgpu = { version = "=30.0.1", default-features = false, features = ["std", "parking_lot", "wgsl", "metal", "vulkan", "gles", "dx12"] }
+pollster = "1.0.1"
+workspace-hack = { version = "0.1", path = "../../workspace-hack" }
+
+[dev-dependencies]
+swiftly-test-support = { path = "../swiftly-test-support" }
+
+# The exe's icon and details resource, used when the TARGET is Windows (also when cross-compiling from Linux); MIT.
+[build-dependencies]
+embed-resource = "3"
+
+# The workspace's lints. Unsafe code is only denied, not forbidden, for the start hook of the test executable
+# (`own_test_profile!`); the app itself forbids it in `lib.rs` and `main.rs`.
+[lints.rust]
+unsafe_code = "deny"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(swiftly_loom)"] }
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+clone_on_ref_ptr = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+await_holding_refcell_ref = "deny"
+await_holding_lock = "deny"

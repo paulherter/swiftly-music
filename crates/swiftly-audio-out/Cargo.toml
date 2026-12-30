@@ -1,0 +1,35 @@
+[package]
+name = "swiftly-audio-out"
+description = "Sound output of the Swiftly Music engine on Windows (WASAPI) and Linux (ALSA, PipeWire): a PcmSink on the default device, with resampling, down-mix, media keys and sleep inhibit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["media-keys"]
+# System media controls: SMTC on Windows, MPRIS on Linux.
+media-keys = ["dep:souvlaki"]
+# Lets the example play Opus files (needs cmake and a C compiler).
+opus = ["swiftly-audio/opus"]
+
+[dependencies]
+swiftly-audio = { path = "../swiftly-audio", default-features = false }
+rtrb = "0.4"
+workspace-hack = { version = "0.1", path = "../../workspace-hack" }
+
+# Device access: cpal (Apache-2.0). Only on the two systems this crate has an output for; elsewhere it builds
+# without a device (`OutputState::NoDevice`), so workspace runs on other hosts still test the logic.
+[target.'cfg(target_os = "windows")'.dependencies]
+# `realtime`: the WASAPI callback thread joins the "Pro Audio" scheduling class.
+cpal = { version = "0.18.2", features = ["realtime"] }
+souvlaki = { version = "0.9", default-features = false, optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+cpal = "0.18.2"
+souvlaki = { version = "0.9", default-features = false, features = ["use_zbus"], optional = true }
+zbus = "5"
+
+[lints]
+workspace = true

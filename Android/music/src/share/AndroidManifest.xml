@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Merged only with `-Pshare=true` (build.gradle.kts). The QR code of a device that waits for the support is a link; scanned with the camera it
+     opens the app here. It needs `/.well-known/assetlinks.json` on the same host; until that answers, Android opens the page in the browser. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name="de.paulherter.swiftly.music.ShareLinkActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="swiftlyplayer.com" android:path="/t/music" />
+            </intent-filter>
+            <!-- `swiftlymusic://t#CODE`: the button on that page, for as long as the host is not verified. The scheme `swiftly` is the player's. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="swiftlymusic" android:host="t" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,75 @@
+{
+  "sourceLanguage": "de",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swiftly Music"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swiftly Music"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swiftly Music"
+          }
+        }
+      }
+    },
+    "CFBundleName": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swiftly Music"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swiftly Music"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swiftly Music"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swiftly Music sucht deinen Musikserver und deine Sonos-Lautsprecher im heimischen Netz. Ohne diese Erlaubnis findet die App keinen Server unter einer Adresse wie 192.168.1.5 und spielt auf keinem Lautsprecher."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swiftly Music looks for your music server and your Sonos speakers on your home network. Without this, the app cannot reach a server at an address like 192.168.1.5 or play on a speaker."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swiftly Music ищет ваш музыкальный сервер и колонки Sonos в домашней сети. Без этого разрешения приложение не найдёт сервер по адресу вроде 192.168.1.5 и не сможет играть на колонке."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

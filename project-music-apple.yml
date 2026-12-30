@@ -1,0 +1,294 @@
+# Swiftly Music for iPad, Mac and Apple TV: project-music.yml (iPhone and iPad) plus what the Mac and Apple TV need.
+# A file of its own, so the iPhone work in project-music.yml goes on undisturbed; it is folded in once both are done.
+# Switch: SWIFTLY_MUSIC_APPLE=1 Werkzeuge/xcodegen-sync.sh
+# Core slices: SWIFTLY_CORE=music SWIFTLY_SLICES="ios,ios-sim,macabi,tvos,tvos-sim" Werkzeuge/apple-core-remote-musik.sh
+include:
+  - project-music.yml
+targets:
+  # **The Mac app is the iPad app** (Catalyst), as in the Player. The settings below act on the Mac build only.
+  SwiftlyMusic-iOS:
+    sources:
+      - path: Sources/Music/Mac
+        excludes:
+          - SwiftlyMusicMacTest.entitlements
+          - SwiftlyMusicMacStore.entitlements
+          - SwiftlyMusicMacDirect.entitlements
+      # The Player's Mac window: no title, double click on the bar, 88 % scale, the bar's room in full screen.
+      - path: Sources/Shared/MacWindow.swift
+      # The wide layout of iPad and Mac; SWIFTLY_MUSIC_WIDE switches it on in MusicRoot.
+      - path: Sources/Music/Wide
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SWIFTLY_MUSIC SWIFTLY_MUSIC_WIDE $(SWIFTLY_SHARE_FLAG) $(SWIFTLY_DIRECT_FLAG)"
+        SUPPORTS_MACCATALYST: "YES"
+        # 6 is the Mac: without it macOS shows the app as a shrunk iPad app with a bar of its own on top, and `MacScale` shrinks it again.
+        "TARGETED_DEVICE_FAMILY[sdk=macosx*]": "1,2,6"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: "NO"
+        DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: "NO"
+        # The Rust core has an arm64 slice only.
+        "EXCLUDED_ARCHS[sdk=macosx*]": x86_64
+        # The test app: own identifier, own keychain group, signed so the keychain takes the sign-in.
+        "PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]": de.paulherter.swiftly.music.mactest
+        "PRODUCT_NAME[sdk=macosx*]": Swiftly Music
+        "PRODUCT_MODULE_NAME[sdk=macosx*]": SwiftlyMusic
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Sources/Music/Mac/SwiftlyMusicMacTest.entitlements
+        # A store package names its profile, as on the iPhone (project-music.yml).
+        "CODE_SIGN_STYLE[sdk=macosx*]": "$(SWIFTLY_MUSIC_SIGN:default=Automatic)"
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": "$(SWIFTLY_MUSIC_IDENTITY:default=Apple Development)"
+        "PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]": "$(SWIFTLY_MUSIC_PROFILE)"
+        "DEVELOPMENT_TEAM[sdk=macosx*]": 63L6TSM2Y9
+      configs:
+        # What goes to the store is the same app as on the iPhone, in the sandbox.
+        Release:
+          "PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]": de.paulherter.swiftly.music
+          "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Sources/Music/Mac/SwiftlyMusicMacStore.entitlements
+
+  # **Swiftly Music for Apple TV**: Music's shared sources, the Player's TV look, own pages in Sources/Music/TV.
+  # An explicit list, as in Swiftly-tvOS: nothing that pulls in the Player's `AppModel` or its core.
+  SwiftlyMusic-tvOS:
+    type: application
+    platform: tvOS
+    sources:
+      - path: Sources/Music/TV
+        excludes:
+          - SwiftlyMusicTV.entitlements
+      # Colours and brand marks.
+      - path: Sources/Music/iOS/Assets.xcassets
+      - path: Sources/Music/iOS/Looks.xcassets
+      - path: Sources/Music/Shared/MusicLookFollow.swift
+      - path: Sources/Music/Shared/MusicLookParts.swift
+      - path: Sources/Music/Shared/AppCore.swift
+      - path: Sources/Music/Shared/CoverTintFeeder.swift
+      - path: Sources/Music/Shared/PlayerClock.swift
+      - path: Sources/Music/Shared/InfoPlist.xcstrings
+      - path: Sources/Music/Shared/Audio
+        excludes:
+          - AirPlayRoutePicker.swift
+      # What plays, for the bar and the player page: the same source as on the iPhone.
+      - path: Sources/Music/iOS/NowPlaying/PlayerNowPlaying.swift
+      - path: Sources/Music/iOS/NowPlaying/NowPlayingSource.swift
+      - path: Sources/Music/iOS/MotionCounter.swift
+      - path: Sources/Music/iOS/NowPlaying/CoverGround.swift
+      - path: Sources/Music/iOS/NowPlaying/SheetGround.swift
+      - path: Sources/Music/iOS/NowPlaying/SheetFlight.swift
+      - path: Sources/Music/iOS/MusicRoute.swift
+      # Covers, the heart, tile colours, what a press on an album means, the sheet's look: the iPhone's, without its pages.
+      - path: Sources/Music/iOS/Start/StartRails.swift
+      - path: Sources/Music/iOS/Library/EntityParts.swift
+      - path: Sources/Music/iOS/AlbumOpen.swift
+      - path: Sources/Music/iOS/Search/GenreLook.swift
+      - path: Sources/Music/iOS/MusicPartsA.swift
+      - path: Sources/Music/iOS/MusicMenuSheetLook.swift
+      - path: Sources/Music/iOS/Holen/HolenRows.swift
+      - path: Sources/Music/iOS/Holen/OutsideTile.swift
+      - path: Sources/Music/Shared/HolenParts.swift
+      - path: Sources/Music/Shared/HolenProof.swift
+      - path: Sources/Music/Shared/MusicProofWatch.swift
+      - path: Sources/Music/Shared/ServerWait.swift
+      - path: Sources/Music/Shared/ServiceMark.swift
+      - path: Sources/Music/Shared/AskWhoListens.swift
+      - path: Sources/Music/Shared/Connect/DeviceListModel.swift
+      - path: Sources/Music/Shared/SignInAgainRun.swift
+      - path: Sources/Music/Shared/StoredAccountsGate.swift
+      - path: Sources/Music/Shared/MusicListEnd.swift
+      - path: Sources/Music/Shared/RecentlyUsed.swift
+      - path: Sources/Music/Shared/MusicWorstCase.swift
+      - path: Sources/Music/Shared/MusicSettingsWords.swift
+      # Player files, shared by every platform.
+      - path: Sources/Shared/Tokens.generated.swift
+      - path: Sources/Shared/Colors.swift
+      - path: Sources/Shared/AppFont.swift
+      - path: Sources/Shared/AppIcon.swift
+      - path: Sources/Shared/AppLog.swift
+      - path: Sources/Shared/AppParts.swift
+      - path: Sources/Shared/ButtonLook.swift
+      - path: Sources/Shared/HeaderRow.swift
+      - path: Sources/Shared/ImageMood.swift
+      - path: Sources/Shared/ImageTone.swift
+      - path: Sources/Shared/InTravel.swift
+      - path: Sources/Shared/Keychain.swift
+      - path: Sources/Shared/LaunchEntrance.swift
+      - path: Sources/Shared/Licenses.swift
+      - path: Sources/Shared/Loader.swift
+      - path: Sources/Shared/LookStore.swift
+      # The support: purchase, the note between the two apps, what the page shows.
+      - path: Sources/Shared/SupportModel.swift
+      - path: Sources/Shared/PassedOn.swift
+      # Connecting devices: the Player's page; empty without the switch `SWIFTLY_SHARE_FLAG`.
+      - path: Sources/Music/Shared/MusicShare.swift
+      - path: Sources/Shared/ShareRun.swift
+      - path: Sources/Shared/Share.xcstrings
+      - path: Sources/tvOS/TVShare.swift
+      - path: Sources/Shared/SupportLooks.swift
+      - path: Sources/Shared/SnowFall.swift
+      - path: Sources/Shared/Marks.swift
+      - path: Sources/Shared/Motion.swift
+      - path: Sources/Shared/NetworkImage.swift
+      - path: Sources/Shared/Picture.swift
+      - path: Sources/Shared/RowApp.swift
+      - path: Sources/Shared/SVGPath.swift
+      - path: Sources/Shared/SoftShadow.swift
+      - path: Sources/Shared/Transitions.swift
+      - path: Sources/Shared/Localizable.xcstrings
+      - path: Sources/Shared/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Sources/iOS/IconMap.swift
+      - path: Sources/iOS/Icons.xcassets
+      - path: Sources/iOS/Fonts/InterVariable.ttf
+        buildPhase: resources
+      # The Player's Apple TV look: measures, type, focus.
+      - path: Sources/tvOS/Style.swift
+      - path: Sources/tvOS/TVSpec.swift
+      - path: Sources/tvOS/TVFocusGuard.swift
+      - path: Sources/tvOS/BackWatch.swift
+      - path: Sources/tvOS/TVFocusStyles.swift
+      - path: Sources/tvOS/TVRails.swift
+      - path: Sources/tvOS/TVFields.swift
+      - path: Sources/tvOS/TVAdvanced.swift
+      - path: Sources/tvOS/TVSearchKeyboard.swift
+      - path: Sources/tvOS/TVRemoteInput.swift
+      - path: Sources/tvOS/TVListHeader.swift
+      - path: Sources/tvOS/CodeSheet.swift
+      - path: Sources/tvOS/TVLogLink.swift
+      - path: Sources/tvOS/LicensesView.swift
+      # The license list and its texts, unchanged (`LicenseState`).
+      - path: LICENSES
+        type: folder
+      # The Top Shelf: the Player's store, Music's folder and addresses.
+      - path: Sources/Shared/ShelfPreview.swift
+      - path: Sources/Music/TopShelf/MusicShelf.swift
+    dependencies:
+      - target: SwiftlyMusic-TopShelf
+      - package: SwiftlyMusicCore
+      - package: SwiftlyDesign
+      - package: JellyfinKit
+    info:
+      path: Sources/Music/TV/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: en
+        CFBundleDisplayName: Swiftly Music
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        SwiftlyCommit: $(SWIFTLY_COMMIT)
+        UILaunchScreen:
+          UIColorName: StartBackground
+        UIAppFonts:
+          - InterVariable.ttf
+        UIUserInterfaceStyle: Dark
+        # Music keeps playing while another app or the screen saver is in front.
+        UIBackgroundModes:
+          - audio
+        # Self-hosted servers have no address at build time (only this one key, as in the Player).
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSLocalNetworkUsageDescription: Swiftly Music looks for your music server on your home network. Without this, the app
+          cannot reach a server at an address like 192.168.1.5.
+        ITSAppUsesNonExemptEncryption: false
+        SKIncludeConsumableInAppPurchaseHistory: true
+        # What a press on the Top Shelf opens (`MusicShelf.scheme`).
+        CFBundleURLTypes:
+          - CFBundleURLName: de.paulherter.swiftly.music
+            CFBundleURLSchemes:
+              - swiftlymusic
+    settings:
+      base:
+        PRODUCT_NAME: SwiftlyMusic
+        # The same app as on the iPhone (one purchase, one store page).
+        PRODUCT_BUNDLE_IDENTIFIER: de.paulherter.swiftly.music
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "17"
+        # Connecting devices is off: SWIFTLY_SHARE_FLAG=SWIFTLY_SHARE, with a Music core built with the feature `share`.
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SWIFTLY_MUSIC $(SWIFTLY_SHARE_FLAG)"
+        SHARE_LEFT_OUT_: Share.xcstrings
+        SHARE_LEFT_OUT_SWIFTLY_SHARE: ""
+        EXCLUDED_SOURCE_FILE_NAMES: "$(SHARE_LEFT_OUT_$(SWIFTLY_SHARE_FLAG))"
+        # Layered; "AppIcon" is the iPhone icon in the shared catalog.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIconTV
+        CODE_SIGN_ENTITLEMENTS: Sources/Music/TV/SwiftlyMusicTV.entitlements
+        "EXCLUDED_ARCHS[sdk=appletvsimulator*]": x86_64
+  # The covers above the app icon on the home screen, as the Player's `Swiftly-TopShelf`: it only reads what the app stored.
+  SwiftlyMusic-TopShelf:
+    type: app-extension
+    platform: tvOS
+    sources:
+      - path: Sources/Shared/ShelfPreview.swift
+      - path: Sources/Music/TopShelf
+        excludes:
+          - MusicTopShelf.entitlements
+    info:
+      path: Sources/Music/TopShelf/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: en
+        CFBundleDisplayName: Swiftly Music Top Shelf
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # Without it App Store Connect rejects the upload (see `Swiftly-TopShelf`).
+        UIRequiredDeviceCapabilities:
+          - arm64
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.tv-top-shelf
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MusicShelfProvider
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.paulherter.swiftly.music.topshelf
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "17"
+        CODE_SIGN_ENTITLEMENTS: Sources/Music/TopShelf/MusicTopShelf.entitlements
+        "EXCLUDED_ARCHS[sdk=appletvsimulator*]": x86_64
+  # **The running iPad and Apple TV app** against the fixture server: turned, tapped, walked with the remote.
+  SwiftlyMusicWideUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: MusicWideUITests
+        optional: true
+      - path: MusicUITests/AnimationIdle.swift
+        optional: true
+    dependencies:
+      - target: SwiftlyMusic-iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.paulherter.swiftly.music.wideuitests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+  SwiftlyMusicTVUITests:
+    type: bundle.ui-testing
+    platform: tvOS
+    sources:
+      - path: MusicTVUITests
+        optional: true
+    dependencies:
+      - target: SwiftlyMusic-tvOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.paulherter.swiftly.music.tvuitests
+        GENERATE_INFOPLIST_FILE: YES
+        "EXCLUDED_ARCHS[sdk=appletvsimulator*]": x86_64
+schemes:
+  SwiftlyMusicWideUI:
+    build:
+      targets:
+        SwiftlyMusic-iOS: all
+        SwiftlyMusicWideUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - SwiftlyMusicWideUITests
+  SwiftlyMusicTVUI:
+    build:
+      targets:
+        SwiftlyMusic-tvOS: all
+        SwiftlyMusicTVUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - SwiftlyMusicTVUITests
+  SwiftlyMusic-tvOS:
+    build:
+      targets:
+        SwiftlyMusic-tvOS: all
+    run:
+      config: Debug
+    archive:
+      config: Release

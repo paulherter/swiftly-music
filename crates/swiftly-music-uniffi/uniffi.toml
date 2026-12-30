@@ -1,0 +1,21 @@
+[bindings.swift]
+module_name = "SwiftlyMusicCore"
+ffi_module_name = "SwiftlyMusicCoreFFI"
+ffi_module_filename = "SwiftlyMusicCoreFFI"
+
+[bindings.kotlin]
+package_name = "de.paulherter.swiftly.music.core"
+cdylib_name = "swiftly_music_uniffi"
+android = true
+android_cleaner = true
+
+# Names that clash in Kotlin only (Swift keeps its names): `message` is `Throwable.message`, `close` is `AutoCloseable.close`.
+[bindings.kotlin.rename]
+"CoreError.Failed.message" = "detail"
+"HttpFailure.Other.message" = "detail"
+"LibraryFailure.Other.message" = "detail"
+"SocketFailure.Other.message" = "detail"
+"ConnectSocket.close" = "hangUp"
+"ShareModel.close" = "closePage"
+"ReceiveModel.close" = "closePage"
+"SharedDevices.List" = "Found"

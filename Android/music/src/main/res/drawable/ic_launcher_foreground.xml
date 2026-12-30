@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The three bars of the app icon (the measures of `Werkzeuge/music-app-icon.py`), in the middle two thirds an adaptive icon shows. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="1536" android:viewportHeight="1536">
+    <path android:fillColor="#50D5DA" android:pathData="M527.36,744.96 a64,64 0 0 1 128,0 V791.04 a64,64 0 0 1 -128,0 Z" />
+    <path android:fillColor="#50D5DA" android:pathData="M704,586.24 a64,64 0 0 1 128,0 V949.76 a64,64 0 0 1 -128,0 Z" />
+    <path android:fillColor="#50D5DA" android:pathData="M880.64,673.28 a64,64 0 0 1 128,0 V862.72 a64,64 0 0 1 -128,0 Z" />
+</vector>

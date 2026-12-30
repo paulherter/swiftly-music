@@ -1,0 +1,38 @@
+[package]
+name = "swiftly-net"
+description = "HTTP transport seam of the Swiftly core: request/response types, reqwest+rustls transport, mock transport, error kinds"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["reqwest"]
+# The default transport (reqwest + rustls with the platform certificate verifier).
+# Without it only the trait, the types and `MockTransport` are built, so another
+# transport (platform HTTP stack) can be swapped in.
+reqwest = ["dep:reqwest", "dep:tokio"]
+# Test builds only (the Android core is always a release build, so debug_assertions is off there): honours
+# `SWIFTLY_TEST_PUBLIC_HOSTS` in `host_kind`. Never part of a shipped build; `tests/test_hook_release_guard.rs` proves it.
+test-hooks = []
+
+[dependencies]
+url = "2"
+serde_json = "1"
+zeroize = "1"
+futures-util = { version = "0.3", default-features = false, features = ["alloc", "std"] }
+tokio = { version = "1", features = ["time"], optional = true }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "cookies", "system-proxy", "http2", "gzip", "deflate", "brotli"], optional = true }
+workspace-hack = { version = "0.1", path = "../../workspace-hack" }
+
+[dev-dependencies]
+swiftly-test-support = { path = "../swiftly-test-support" }
+futures-executor = "0.3"
+tokio = { version = "1", features = ["rt", "net", "io-util", "macros", "time"] }
+# The local https service of the redirect tests (certificate made at run time); same versions as swiftly-desktop uses.
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "aws_lc_rs", "pem"] }
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
+
+[lints]
+workspace = true

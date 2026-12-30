@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Each person of the Apple TV has an own sign-in, as in the Player. -->
+	<key>com.apple.developer.user-management</key>
+	<array>
+		<string>runs-as-current-user</string>
+	</array>
+	<!-- The folder the Top Shelf reads (MusicShelf). -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.de.paulherter.swiftly.music</string>
+	</array>
+	<key>keychain-access-groups</key>
+	<array>
+		<!-- First entry is the default group: Music's own. -->
+		<string>$(AppIdentifierPrefix)de.paulherter.swiftly.music</string>
+		<!-- The Player's group, only to read whether this device is a supporter's (MusicLookFollow). -->
+		<string>$(AppIdentifierPrefix)de.paulherter.swiftly</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,20 @@
+[package]
+name = "swiftly-engine-music"
+description = "Music requests of a Swiftly Engine: typed calls for rights, catalogue search, artist and album pages, new releases and requests, with one error kind per answer a page has to tell apart"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+swiftly-net = { path = "../swiftly-net", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+workspace-hack = { version = "0.1", path = "../../workspace-hack" }
+
+[dev-dependencies]
+futures-executor = "0.3"
+
+[lints]
+workspace = true

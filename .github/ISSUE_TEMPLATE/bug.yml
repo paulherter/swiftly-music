@@ -1,0 +1,55 @@
+name: Bug report
+description: Something does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please look through the [open issues](https://github.com/paulherter/swiftly-music/issues) and the known issues of the newest [release](https://github.com/paulherter/swiftly-music/releases) first.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - iPhone
+        - iPad
+        - Mac
+        - Apple TV
+        - Android phone or tablet
+        - Android TV
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Settings or Profile, About. For a beta, include the beta number.
+      placeholder: "1.0.0 beta 1"
+    validations:
+      required: true
+  - type: dropdown
+    id: server
+    attributes:
+      label: Server
+      options: [Jellyfin, Navidrome, Swiftly Engine, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: The steps you took, in order.
+    validations:
+      required: true
+  - type: textarea
+    id: song
+    attributes:
+      label: If it is about playback
+      description: The file format of the song (FLAC, MP3, ...) and where it played, such as headphones or a speaker.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or screenshot
+      description: Profile, then Share log, is the most useful attachment. Remove anything private first.

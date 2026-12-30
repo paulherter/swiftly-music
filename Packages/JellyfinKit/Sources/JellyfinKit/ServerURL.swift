@@ -1,61 +1,39 @@
 import Foundation
 
-/// Macht aus Nutzereingaben wie „tv.beispiel.de" oder „192.168.1.5:8096" eine
-/// brauchbare Basis-URL.
+/// Address helpers that decide nothing about a typed address.
+///
+/// Which scheme a typed address starts on, whether a host is on the home network and whether plain
+/// `http` may be tried at all is decided by the Rust core alone (`typedServerAddresses`,
+/// `LegacyLogin.linkUp`, `swiftly_net::scheme_fallback`). The Swift copy of that rule that lived
+/// here took every IP literal for the home network and sent a password over plain http for a public
+/// IP (u7-2b). `Werkzeuge/lint-no-shell-scheme.py` keeps a copy from coming back.
 public enum AppModelURLNormalizer {
 
-    public static func normalize(_ raw: String) -> URL? {
-        var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { return nil }
-        if !text.contains("://") {
-            // Kein Schema angegeben: raten, und zwar richtig herum.
-            //
-            // Vorher wurde immer `https` angenommen. Der überwiegende Teil
-            // selbst gehosteter Jellyfin-Server läuft aber im Heimnetz unter
-            // einer IP ohne Zertifikat — wer die Adresse ohne Schema eintippt,
-            // bekam einen Fehler, dessen Ursache nicht zu erraten ist.
-            text = (istImHeimnetz(text) ? "http://" : "https://") + text
-        }
-        while text.hasSuffix("/") { text.removeLast() }
-        guard let url = URL(string: text), url.host() != nil else { return nil }
-        return url
-    }
-
-    /// Dieselbe Adresse mit dem jeweils anderen Schema — für den zweiten
-    /// Versuch, wenn der erste an der Verbindung scheitert.
+    /// **Append a server-relative path to the server address, keeping its path.**
     ///
-    /// `nil`, wenn schon `http` steht: dorthin auszuweichen wäre kein
-    /// Ausweichen, und ein Rückschritt auf unverschlüsselt darf nie
-    /// automatisch geschehen, wenn der Nutzer `https` verlangt hat.
-    public static func andersHerum(_ url: URL) -> URL? {
-        guard url.scheme == "https" else { return nil }
-        var teile = URLComponents(url: url, resolvingAgainstBaseURL: false)
-        teile?.scheme = "http"
-        return teile?.url
-    }
-
-    /// Adressen, bei denen ein Zertifikat unwahrscheinlich ist: IP-Literale,
-    /// `.local`, `.lan`, `.home`, `.internal` und nackte Rechnernamen ohne Punkt.
-    public static func istImHeimnetz(_ text: String) -> Bool {
-        // Vor einem etwaigen Port und Pfad abschneiden.
-        let name = text.split(separator: "/").first.map(String.init) ?? text
-        let ohnePort = name.split(separator: ":").first.map(String.init) ?? name
-        let klein = ohnePort.lowercased()
-
-        if klein.hasSuffix(".local") || klein.hasSuffix(".lan")
-            || klein.hasSuffix(".home") || klein.hasSuffix(".internal")
-            || klein == "localhost" {
-            return true
-        }
-        // Ein Name ohne Punkt ist ein Rechnername im eigenen Netz.
-        if !klein.contains(".") { return true }
-        // IPv4-Literal.
-        let teile = klein.split(separator: ".", omittingEmptySubsequences: false)
-        if teile.count == 4, teile.allSatisfy({ stueck in
-            !stueck.isEmpty && stueck.allSatisfy(\.isNumber) && (Int(stueck) ?? 256) < 256
-        }) {
-            return true
-        }
-        return false
+    /// Jellyfin gives `TranscodingUrl` and `DeliveryUrl` as a path with a leading
+    /// slash ("/videos/…/master.m3u8"), without the subpath under which a reverse
+    /// proxy publishes the server. `URL(string:relativeTo:)` resolves such a path
+    /// per RFC 3986 against the **root** of the host: `https://h.de/jellyfin`
+    /// became `https://h.de/videos/…`, a 404 at the proxy. External subtitles were
+    /// then missing, and every repackaged playback (AirPlay, bitrate limit) stayed
+    /// black. With IP and port and no subpath this never shows (Swiftfin#1695).
+    /// The playback address itself always went through `appendingPathComponent` and
+    /// was not affected.
+    ///
+    /// A complete address (external subtitles with `IsExternalUrl`) stays as it is.
+    public static func serverRelative(_ detail: String, base: URL) -> URL? {
+        if let full = URL(string: detail), full.scheme != nil { return full }
+        guard let rel = URLComponents(string: detail),
+              var parts = URLComponents(url: base, resolvingAgainstBaseURL: false)
+        else { return nil }
+        var ahead = parts.percentEncodedPath
+        while ahead.hasSuffix("/") { ahead.removeLast() }
+        var behind = rel.percentEncodedPath
+        while behind.hasPrefix("/") { behind.removeFirst() }
+        parts.percentEncodedPath = ahead + "/" + behind
+        parts.percentEncodedQuery = rel.percentEncodedQuery
+        parts.fragment = nil
+        return parts.url
     }
 }

@@ -1,0 +1,41 @@
+# Format, lints and tests of Swiftly Music on every change.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  core:
+    name: Rust core, Windows and Linux app
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.99.0"
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: System libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libfontconfig1-dev libasound2-dev cmake
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy -p swiftly-music -p swiftly-music-vm -p swiftly-music-uniffi -p swiftly-music-desktop --all-targets --locked -- -D warnings
+      - run: cargo test -p swiftly-music -p swiftly-music-vm -p swiftly-music-uniffi -p swiftly-music-desktop --locked
+      # Missing keys, placeholders, plural forms, stale translations and generated files that are out of date. Not --strict:
+      # the core hands its texts to the pages as keys, and --strict takes each of them for a text that skips translation.
+      - run: cargo run --locked -q -p swiftly-l10n --features supporter-key --bin l10n -- check

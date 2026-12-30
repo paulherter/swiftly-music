@@ -1,0 +1,24 @@
+[package]
+name = "swiftly-text"
+description = "Text shaping, layout and glyph atlas of the shared Swiftly Rust UI"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+parley = "0.12.0"
+swash = "0.2.10"
+# The version swash uses: its automatic hinter, which swash cannot be told to take.
+skrifa = { version = "0.44", default-features = false, features = ["std"] }
+unicode-segmentation = "1.13"
+swiftly-render = { path = "../swiftly-render" }
+swiftly-design = { path = "../swiftly-design" }
+workspace-hack = { version = "0.1", path = "../../workspace-hack" }
+
+[dev-dependencies]
+swiftly-test-support = { path = "../swiftly-test-support" }
+
+[lints]
+workspace = true

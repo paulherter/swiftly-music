@@ -1,0 +1,1861 @@
+{
+ "schema": 1,
+ "hinweis": "Einzige Quelle für alle Lizenzangaben. THIRD-PARTY-NOTICES.md wird daraus mit Werkzeuge/licenses-generate.py erzeugt; die Apps lesen diese Datei und LICENSES/*.txt aus dem Bündel. Das Feld \"pruefen\" ist intern (offene Punkte) und wird nirgends angezeigt.",
+ "angebot": {
+  "titel": "AetherEngine, FFmpeg and libmpv — Source and your rights",
+  "kurz": "Swiftly Player plays with AetherEngine and FFmpeg (Apple), Media3 with an FFmpeg audio decoder (Android) and libmpv (Windows, Linux). The LGPL parts can be replaced; the source is offered below.",
+  "kontakt": "info@swiftlyplayer.com",
+  "quelle_swiftly": "https://github.com/paulherter/swiftly-player",
+  "abschnitte": [
+   {
+    "titel": "What is used",
+    "absaetze": [
+     "Apple (iPhone, iPad, Mac, Apple TV): the app plays with AetherEngine 7.58.0 (GNU LGPL version 3 with the Apple Store / DRM exception of the project). AetherEngine is linked statically and unmodified. It uses FFmpeg n8.1.3 from FFmpegBuild 3.13.0, delivered as dynamic frameworks under LGPL-2.1-or-later and replaceable by your own build. It further uses libdovi (MIT) and LibTrueHD (MIT, with the Apache-2.0 truehd and oamd crates).",
+     "Android and Android TV: the app plays with Media3 / ExoPlayer (Apache-2.0) and an FFmpeg 6.0.1 audio decoder extension built by Swiftly from the official release without patches, as separate shared libraries (LGPL-2.1-or-later).",
+     "Windows: libmpv-2.dll from the zhongfly/mpv-winbuild release 2026-11-05-3138fc8eea, unmodified. Linux: the libmpv of your system, loaded dynamically."
+    ]
+   },
+   {
+    "titel": "Source code",
+    "absaetze": [
+     "AetherEngine: https://github.com/superuser404notfound/AetherEngine, tag 7.58.0 (revision 7ea27bff8d8fb4a457d6e0042b0537eb31253583). Swiftly uses it without changes.",
+     "FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild, tag 3.13.0 (revision 9282e592b81d9aa1d699dcc70d46cf6b4d66b55f). Its build.sh fetches FFmpeg n8.1.3 (https://github.com/FFmpeg/FFmpeg, tag n8.1.3) and applies the patches in its patches folder.",
+     "libdovi: https://github.com/superuser404notfound/LibDovi, tag 2.1.0. LibTrueHD: https://github.com/superuser404notfound/LibTrueHD, tag 3.2.1, with the truehdd source at https://github.com/superuser404notfound/truehdd, commit 33bae1657ceb25b5fe0347f42c544c3414e2760e.",
+     "Android: the FFmpeg 6.0.1 tarball https://ffmpeg.org/releases/ffmpeg-6.0.1.tar.xz, the script Werkzeuge/media3-ffmpeg-bauen.sh and the Media3 source (https://github.com/androidx/media, tag 1.9.4, module decoder_ffmpeg) are used; the script is in https://github.com/paulherter/swiftly-player.",
+     "Windows: https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-11-05-3138fc8eea (sources of mpv and FFmpeg as given in the section above). Linux: the libmpv package of your distribution.",
+     "The pins used for the Apple build are in Packages/SwiftlyAether/Package.swift and Package.resolved in https://github.com/paulherter/swiftly-player."
+    ]
+   },
+   {
+    "titel": "Your rights and written offer",
+    "absaetze": [
+     "You may replace the FFmpeg frameworks (Apple), the FFmpeg shared libraries (Android) and libmpv-2.dll (Windows) with your own builds of the same versions, and you may modify and redistribute these LGPL components under the terms of their licenses. For the Apple and Android apps this means repackaging and signing the app yourself from the published Swiftly source.",
+     "On request we provide the complete corresponding source code of the LGPL components named above on a data medium. Send the request, with the version and platform you have, to info@swiftlyplayer.com."
+    ]
+   },
+   {
+    "titel": "Earlier versions (VLCKit / libVLC): what is used",
+    "absaetze": [
+     "This section applies to earlier versions of Swiftly Player, which contained VLCKit and libVLC (and, on Windows, the VLC runtime). The written offer below stays valid for those versions for at least three years after their release.",
+     "Swiftly Player plays video and audio with VLCKit and libVLC by VideoLAN, which are licensed under the GNU Lesser General Public License, version 2.1 or (at your option) any later version (LGPL-2.1-or-later). Copyright VideoLAN and VLC authors. The full license text is included in this app and in LICENSES/LGPL-2.1-or-later.txt.",
+     "On Apple platforms (iPhone, iPad, Mac, Apple TV) the app contains VLCKit 4.0.0-a23 as a dynamic framework (VLCKit.framework), built from VideoLAN's sources with the Swiftly patches listed below. VLCKit in turn contains libVLC and the libraries listed on the licenses page; those libraries carry their own licenses. VLC is built without its GPL modules (--disable-gpl); FFmpeg is built without --enable-gpl.",
+     "On Windows the app ships libmpv-2.dll (mpv built as a library under LGPL-2.1-or-later, with FFmpeg under LGPL-3.0-or-later) from the zhongfly/mpv-winbuild project, unmodified. On Linux the app does not bundle libmpv but uses the one of your system."
+    ]
+   },
+   {
+    "titel": "Earlier versions (VLCKit / libVLC): source code",
+    "absaetze": [
+     "Upstream VLCKit: https://code.videolan.org/videolan/VLCKit, tag 4.0.0-a23 (commit e3774eb2).",
+     "Upstream libVLC: https://code.videolan.org/videolan/vlc, commit 2cd8705589 (the commit VLCKit 4.0.0-a23 pins as TESTEDHASH).",
+     "Bundled libraries: the exact release tarballs are those of VLC's contrib system (libvlc/vlc/contrib/src/*), in the versions listed on the licenses page.",
+     "libmpv for Windows: the sources of the build are mpv (https://github.com/mpv-player/mpv) and FFmpeg (https://ffmpeg.org) in the versions of release 2026-11-05-3138fc8eea at https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-11-05-3138fc8eea; the recipe is https://github.com/shinchiro/mpv-winbuild-cmake. Swiftly does not patch it.",
+     "Swiftly's changes: the patch files are public in Swiftly Player's repository, in Werkzeuge/vlckit-patches/ (https://github.com/paulherter/swiftly-player). Six patches against libVLC (0028 and 0030 to 0034) and one against VLCKit itself (VLCKit-pause-without-queue.patch, for Sources/Playback/VLCMediaPlayer.m). Patches 0035 to 0038 are in the same directory but are not part of any shipped build.",
+     "How to rebuild: Documentation/VLCKit.md in the same repository describes the steps, and Documentation/Building.md describes how to build Swiftly against your own VLCKit."
+    ]
+   },
+   {
+    "titel": "Earlier versions (VLCKit / libVLC): your rights",
+    "absaetze": [
+     "You may modify the library and use your modified version with Swiftly Player. To do so, build VLCKit from the sources above (with or without our patches), assemble Vendor/VLCKit-gepatcht.xcframework from your build, and build and sign Swiftly Player from its published source code as described in Documentation/Building.md. Swiftly Player's own code is published under the MPL-2.0.",
+     "You may copy and pass on the library under the terms of the LGPL. You may reverse engineer the application as far as needed to debug modifications of the library."
+    ]
+   },
+   {
+    "titel": "Earlier versions (VLCKit / libVLC): written offer",
+    "absaetze": [
+     "On request we will provide the complete corresponding source code of VLCKit, libVLC and of libmpv with FFmpeg shipped for Windows and the bundled libraries of every version of Swiftly Player that we distribute, including the Swiftly patches and the scripts used to build it, on a data medium or as a download. The offer is valid for at least three years after the release of the respective version. We may charge no more than the cost of physically performing the delivery.",
+     "Send the request, with the version and platform you have, to info@swiftlyplayer.com."
+    ]
+   }
+  ]
+ },
+ "bausteine": [
+  {
+   "id": "vlckit",
+   "name": "VLCKit",
+   "version": "4.0.0-a23, built with Swiftly's patches",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "VideoLAN and VLC authors",
+   "quelle": "https://code.videolan.org/videolan/VLCKit",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher",
+   "notiz": "Modified: Swiftly ships a VLCKit built with its own patches (see the written offer above)."
+  },
+  {
+   "id": "libvlc",
+   "name": "libVLC (VLC core, libvlccore and modules)",
+   "version": "VLC 4.0 development snapshot 2cd8705589 (Apple)",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "VideoLAN and VLC authors",
+   "quelle": "https://www.videolan.org/vlc/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher",
+   "notiz": "On Apple platforms built with --disable-gpl, without VLC's GPL modules."
+  },
+  {
+   "id": "aetherengine",
+   "name": "AetherEngine",
+   "version": "7.58.0 (revision 7ea27bff8d8fb4a457d6e0042b0537eb31253583)",
+   "spdx": "LGPL-3.0-only with App Store exception",
+   "urheber": "Vincent Herbst",
+   "quelle": "https://github.com/superuser404notfound/AetherEngine/tree/7.58.0",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-3.0-AetherEngine-exception.txt",
+    "GPL-3.0.txt"
+   ],
+   "gruppe": "player",
+   "notiz": "Playback engine on Apple platforms, linked statically into the app unmodified. License: GNU LGPL version 3 with the Apple Store / DRM exception of the project (text in LGPL-3.0-AetherEngine-exception.txt). The exception covers AetherEngine only, not its dependencies. Source: the tag linked here; see the source section above."
+  },
+  {
+   "id": "ffmpegbuild",
+   "name": "FFmpeg through FFmpegBuild (libavcodec, libavformat, libavutil, libswscale, libswresample, libavfilter; dynamic frameworks)",
+   "version": "FFmpeg n8.1.3 in FFmpegBuild 3.13.0 (revision 9282e592b81d9aa1d699dcc70d46cf6b4d66b55f)",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "The FFmpeg developers; FFmpegBuild: superuser404notfound",
+   "quelle": "https://github.com/superuser404notfound/FFmpegBuild/tree/3.13.0",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt",
+    "BSD-2-Clause.txt",
+    "WTFPL-zimg.txt"
+   ],
+   "gruppe": "player",
+   "notiz": "Used by AetherEngine. Embedded as dynamic frameworks in the app's Frameworks folder and built without --enable-gpl and --enable-version3. FFmpegBuild applies its own patches to FFmpeg; they are in the patches folder of the linked tag together with build.sh, which downloads FFmpeg n8.1.3 from https://github.com/FFmpeg/FFmpeg. The same build also contains dav1d (BSD-2-Clause), zimg (WTFPL, text in WTFPL-zimg.txt) and libzvbi (LGPL-2.0-or-later, GPL-licensed source files left out by FFmpegBuild). Per-component texts of the project: https://github.com/superuser404notfound/FFmpegBuild/tree/3.13.0/LICENSES."
+  },
+  {
+   "id": "libdovi",
+   "name": "libdovi (dolby_vision crate)",
+   "version": "LibDovi 2.1.0 (revision 0d7cce1d6836a30d13a3a2326e50a153af53f014)",
+   "spdx": "MIT",
+   "urheber": "quietvoid and contributors; packaging: Vincent Herbst",
+   "quelle": "https://github.com/superuser404notfound/LibDovi/tree/2.1.0",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "MIT-LibDovi.txt"
+   ],
+   "gruppe": "player",
+   "notiz": "Static library of the dolby_vision crate from https://github.com/quietvoid/dovi_tool, dual-licensed MIT OR Apache-2.0 and used here under MIT. The text is the one shipped by LibDovi (packaging notice plus the notice for the crate)."
+  },
+  {
+   "id": "libtruehd",
+   "name": "LibTrueHD (truehd and oamd crates, truehdd)",
+   "version": "LibTrueHD 3.2.1 (revision 75d2090039f09a52ac7bcc81e78fb2dafb1371af)",
+   "spdx": "MIT AND Apache-2.0",
+   "urheber": "Quick104, Vincent Herbst (LibTrueHD); Rainbaby and the truehdd contributors (truehd, oamd)",
+   "quelle": "https://github.com/superuser404notfound/LibTrueHD/tree/3.2.1",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "MIT-LibTrueHD.txt",
+    "Apache-2.0-truehd.txt",
+    "NOTICE-LibTrueHD.txt"
+   ],
+   "gruppe": "player",
+   "notiz": "Decodes Dolby TrueHD for AetherEngine (package trait TrueHDObjectAudio, switched on in Packages/SwiftlyAether/Package.swift). The truehd crate comes from https://github.com/superuser404notfound/truehdd at commit 33bae1657ceb25b5fe0347f42c544c3414e2760e. Dolby, Dolby Atmos and Dolby TrueHD are trademarks of Dolby Laboratories; this app is not affiliated with Dolby Laboratories."
+  },
+  {
+   "id": "libmpv-windows",
+   "name": "libmpv with FFmpeg (Windows)",
+   "version": "mpv-winbuild release 2026-11-05-3138fc8eea (file mpv-dev-lgpl-x86_64)",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "mpv developers and FFmpeg developers",
+   "quelle": "https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-11-05-3138fc8eea",
+   "plattformen": [
+    "windows"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt",
+    "LGPL-3.0.txt",
+    "GPL-3.0.txt"
+   ],
+   "gruppe": "player",
+   "notiz": "libmpv-2.dll as built by zhongfly/mpv-winbuild (libmpv LGPL-2.1-or-later, FFmpeg LGPL-3.0-or-later; the DLL reports -Dgpl=false). Shipped unmodified next to the program. The libraries linked into the DLL (libass, harfbuzz, dav1d and others) carry their own licenses; the build recipe is public at https://github.com/shinchiro/mpv-winbuild-cmake. Source of mpv: https://github.com/mpv-player/mpv, of FFmpeg: https://ffmpeg.org."
+  },
+  {
+   "id": "libmpv-linux",
+   "name": "libmpv of the system",
+   "version": "as installed by your distribution (package dependency mpv / libmpv2)",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "mpv developers and FFmpeg developers",
+   "quelle": "https://mpv.io/",
+   "plattformen": [
+    "linux"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "player",
+   "notiz": "Not bundled: the app uses the libmpv that your system provides. Its source code comes from your distribution."
+  },
+  {
+   "id": "lottie-ios",
+   "name": "Lottie (lottie-ios)",
+   "version": "4.6.1",
+   "spdx": "Apache-2.0",
+   "urheber": "Airbnb, Inc.",
+   "quelle": "https://github.com/airbnb/lottie-ios",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "inter",
+   "name": "Inter (typeface)",
+   "version": "InterVariable.ttf; in Swiftly Player also Inter-SemiBold.ttf (18pt SemiBold)",
+   "spdx": "OFL-1.1",
+   "urheber": "The Inter Project Authors",
+   "quelle": "https://github.com/rsms/inter",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos",
+    "linux",
+    "windows",
+    "android"
+   ],
+   "texte": [
+    "OFL-1.1-Inter.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "onest",
+   "name": "Onest (typeface)",
+   "version": "Onest-Variable.ttf (variable, weights 100-900); on Android onest_variable.ttf",
+   "spdx": "OFL-1.1",
+   "urheber": "The Onest Project Authors",
+   "quelle": "https://github.com/googlefonts/onest",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos",
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "OFL-1.1-Onest.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "rust-core",
+   "name": "Rust libraries of the Swiftly core (about 500 crates)",
+   "version": "as locked in Cargo.lock; full list in rust-crates.txt",
+   "spdx": "MIT, Apache-2.0, MPL-2.0, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, Unicode-3.0, MIT-0 (per crate)",
+   "urheber": "The authors of each crate (named in each crate's own license text)",
+   "quelle": "https://crates.io",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos",
+    "android",
+    "androidtv",
+    "windows",
+    "linux"
+   ],
+   "texte": [
+    "rust-crates.txt"
+   ],
+   "gruppe": "app",
+   "notiz": "The shared core and the desktop apps are built from these libraries, linked statically. LICENSES/rust-crates.txt lists every crate with its license text; it is generated by cargo about (about.toml, about.hbs) and covers the targets in about.toml. GPL, AGPL and LGPL crates are refused by deny.toml."
+  },
+  {
+   "id": "lucide",
+   "name": "Lucide (icon set)",
+   "version": "lucide-static 1.65.0 (the icons the app uses, with a heavier stroke and a few drawn in the same style)",
+   "spdx": "ISC",
+   "urheber": "Lucide Icons and Contributors; some icons derived from Feather (Cole Bemis, MIT)",
+   "quelle": "https://github.com/lucide-icons/lucide",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos",
+    "android",
+    "androidtv",
+    "linux",
+    "windows"
+   ],
+   "texte": [
+    "ISC-Lucide.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "jellyfin-logo",
+   "name": "Jellyfin logo",
+   "version": "banner-dark.svg and icon-transparent.svg of jellyfin-ux 69a2b7b",
+   "spdx": "CC-BY-SA-4.0",
+   "urheber": "The Jellyfin contributors (listed in the project's CONTRIBUTORS.md)",
+   "quelle": "https://github.com/jellyfin/jellyfin-ux/tree/69a2b7b1237732a134dd501ff55b9404cf2d1601/branding/SVG",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos",
+    "android",
+    "androidtv",
+    "windows",
+    "linux"
+   ],
+   "texte": [
+    "CC-BY-SA-4.0.txt"
+   ],
+   "gruppe": "app",
+   "notiz": "Part of the Jellyfin project (https://jellyfin.media). Used unmodified, only scaled, where it stands for a Jellyfin server."
+  },
+  {
+   "id": "noto-emoji",
+   "name": "Noto Emoji (one symbol: heart hands)",
+   "version": "emoji_u1faf6.svg from commit 3f09871afd5d, only its paths, drawn by Swiftly itself",
+   "spdx": "Apache-2.0",
+   "urheber": "Google, Inc.",
+   "quelle": "https://github.com/googlefonts/noto-emoji",
+   "plattformen": [
+    "linux",
+    "windows"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app",
+   "notiz": "Copyright 2013 Google, Inc. The picture on the sticker of the thank-you page. The Noto Emoji font itself is not included."
+  },
+  {
+   "id": "figma-squircle",
+   "name": "figma-squircle (corner smoothing, ported to Kotlin)",
+   "version": "the corner maths of figma-squircle, ported to Compose (SmoothCornerShape)",
+   "spdx": "MIT",
+   "urheber": "Tien Pham",
+   "quelle": "https://github.com/phamfoo/figma-squircle",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "MIT-figma-squircle.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "figtree",
+   "name": "Figtree (typeface of the website)",
+   "version": "Webfont, see Website/schrift/",
+   "spdx": "OFL-1.1",
+   "urheber": "The Figtree Project Authors",
+   "quelle": "https://github.com/erikdkennedy/figtree",
+   "plattformen": [
+    "website"
+   ],
+   "texte": [],
+   "gruppe": "app",
+   "notiz": "Website only; the license text is in Website/schrift/OFL.txt."
+  },
+  {
+   "id": "ffmpeg",
+   "name": "FFmpeg (libavcodec, libavformat, libavutil, libswscale)",
+   "version": "8.1.2",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "The FFmpeg developers",
+   "quelle": "https://ffmpeg.org",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "Built without --enable-gpl (license of the build: LGPL version 2.1 or later)."
+  },
+  {
+   "id": "dav1d",
+   "name": "dav1d",
+   "version": "1.5.4",
+   "spdx": "BSD-2-Clause",
+   "urheber": "VideoLAN and dav1d authors",
+   "quelle": "https://code.videolan.org/videolan/dav1d",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-2-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "flac",
+   "name": "FLAC (libFLAC)",
+   "version": "1.5.0",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Josh Coalson; Xiph.Org Foundation",
+   "quelle": "https://xiph.org/flac/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "fluidlite",
+   "name": "FluidLite",
+   "version": "Commit b0f187b404e393ee0a495b277154d55d7d03cbeb",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "FluidLite and FluidSynth authors",
+   "quelle": "https://github.com/divideconcept/FluidLite",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "pruefen": "Copyright holders not checked individually in the source tree."
+  },
+  {
+   "id": "freetype",
+   "name": "FreeType",
+   "version": "2.13.1",
+   "spdx": "FTL",
+   "urheber": "The FreeType Project (David Turner, Robert Wilhelm, Werner Lemberg and others)",
+   "quelle": "https://freetype.org",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "FTL.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "FreeType is available under the FreeType License or the GPL-2.0; Swiftly uses it under the FreeType License. Portions of this software are copyright The FreeType Project (www.freetype.org). All rights reserved."
+  },
+  {
+   "id": "fribidi",
+   "name": "GNU FriBidi",
+   "version": "1.0.16",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "The FriBidi authors",
+   "quelle": "https://github.com/fribidi/fribidi",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "gsm",
+   "name": "GSM 06.10 (libgsm)",
+   "version": "1.0-pl22",
+   "spdx": "LicenseRef-GSM",
+   "urheber": "Jutta Degener and Carsten Bormann, Technische Universität Berlin",
+   "quelle": "http://www.quut.com/gsm/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "GSM.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "harfbuzz",
+   "name": "HarfBuzz",
+   "version": "14.2.1",
+   "spdx": "MIT",
+   "urheber": "Google, Inc.; Ebrahim Byagowi and others (see COPYING upstream)",
+   "quelle": "https://github.com/harfbuzz/harfbuzz",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "MIT.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "The \"Old MIT\" license; some parts carry other licenses, see COPYING upstream."
+  },
+  {
+   "id": "lame",
+   "name": "LAME (libmp3lame)",
+   "version": "3.100",
+   "spdx": "LGPL-2.0-or-later",
+   "urheber": "The LAME Project",
+   "quelle": "https://lame.sourceforge.io",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "The source states \"LGPL, version 2 or later\"; used under LGPL-2.1."
+  },
+  {
+   "id": "libarchive",
+   "name": "libarchive",
+   "version": "3.8.8",
+   "spdx": "BSD-2-Clause",
+   "urheber": "Tim Kientzle and others",
+   "quelle": "https://www.libarchive.org",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos"
+   ],
+   "texte": [
+    "BSD-2-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "Not in the tvOS slice."
+  },
+  {
+   "id": "libaribcaption",
+   "name": "libaribcaption",
+   "version": "1.1.1",
+   "spdx": "MIT",
+   "urheber": "magicxqq",
+   "quelle": "https://github.com/xqq/libaribcaption",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "MIT.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libass",
+   "name": "libass",
+   "version": "0.17.5",
+   "spdx": "ISC",
+   "urheber": "libass contributors",
+   "quelle": "https://github.com/libass/libass",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "ISC.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libdsm",
+   "name": "libdsm",
+   "version": "0.4.3",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "VideoLabs and VideoLAN",
+   "quelle": "https://github.com/videolabs/libdsm",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libdvbpsi",
+   "name": "libdvbpsi",
+   "version": "1.3.3",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "VideoLAN",
+   "quelle": "https://code.videolan.org/videolan/libdvbpsi",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libebml",
+   "name": "libebml",
+   "version": "1.4.6",
+   "spdx": "LGPL-2.1-only",
+   "urheber": "Steve Lhomme, Moritz Bunkus and the libebml authors",
+   "quelle": "https://github.com/Matroska-Org/libebml",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libmatroska",
+   "name": "libmatroska",
+   "version": "1.7.2",
+   "spdx": "LGPL-2.1-only",
+   "urheber": "Steve Lhomme, Moritz Bunkus and the libmatroska authors",
+   "quelle": "https://github.com/Matroska-Org/libmatroska",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libebur128",
+   "name": "libebur128",
+   "version": "1.2.6",
+   "spdx": "MIT",
+   "urheber": "Jan Kokemüller",
+   "quelle": "https://github.com/jiixyj/libebur128",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "MIT.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libgcrypt",
+   "name": "Libgcrypt",
+   "version": "1.12.2",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "g10 Code GmbH and the GnuPG contributors",
+   "quelle": "https://gnupg.org/software/libgcrypt/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libgpg-error",
+   "name": "libgpg-error",
+   "version": "1.61",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "g10 Code GmbH and the GnuPG contributors",
+   "quelle": "https://gnupg.org/software/libgpg-error/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libjpeg-turbo",
+   "name": "libjpeg-turbo",
+   "version": "3.1.4.1",
+   "spdx": "IJG AND BSD-3-Clause AND Zlib",
+   "urheber": "The Independent JPEG Group; D. R. Commander and the libjpeg-turbo contributors",
+   "quelle": "https://libjpeg-turbo.org",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "libjpeg-turbo.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libmodplug",
+   "name": "libmodplug",
+   "version": "0.8.9.0",
+   "spdx": "LicenseRef-PublicDomain",
+   "urheber": "Olivier Lapicque, Konstanty Bialkowski and others (public domain)",
+   "quelle": "https://modplug-xmms.sourceforge.net",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "The source declares libmodplug to be in the public domain; there is no license text."
+  },
+  {
+   "id": "libmysofa",
+   "name": "libmysofa",
+   "version": "1.2.1",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Symonics GmbH, Christian Hoene",
+   "quelle": "https://github.com/hoene/libmysofa",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libnfs",
+   "name": "libnfs",
+   "version": "6.0.2",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "Ronnie Sahlberg and the libnfs contributors",
+   "quelle": "https://github.com/sahlberg/libnfs",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt",
+    "BSD-2-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "The library is LGPL-2.1+; some protocol files are BSD-2-Clause."
+  },
+  {
+   "id": "libogg",
+   "name": "libogg",
+   "version": "1.3.6",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Xiph.Org Foundation",
+   "quelle": "https://xiph.org/ogg/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libplacebo",
+   "name": "libplacebo",
+   "version": "5.264.1",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "The libplacebo authors",
+   "quelle": "https://code.videolan.org/videolan/libplacebo",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libpng",
+   "name": "libpng",
+   "version": "1.6.58",
+   "spdx": "libpng-2.0",
+   "urheber": "The PNG Reference Library Authors",
+   "quelle": "http://www.libpng.org/pub/png/libpng.html",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "PNG-libpng-2.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "librist",
+   "name": "librist",
+   "version": "0.2.20",
+   "spdx": "BSD-2-Clause",
+   "urheber": "VideoLAN and librist authors",
+   "quelle": "https://code.videolan.org/rist/librist",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-2-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libshout",
+   "name": "libshout",
+   "version": "2.4.6",
+   "spdx": "LGPL-2.0-or-later",
+   "urheber": "Xiph.Org Foundation",
+   "quelle": "https://icecast.org/download/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "The source states the \"Library GPL, version 2\"; used under LGPL-2.1.",
+   "pruefen": "Licence header says only LGPL-2.0; confirm the 'or later' wording."
+  },
+  {
+   "id": "libsmb2",
+   "name": "libsmb2",
+   "version": "6.1",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "Ronnie Sahlberg and the libsmb2 contributors",
+   "quelle": "https://github.com/sahlberg/libsmb2",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt",
+    "BSD-2-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "The library is LGPL-2.1+; some files are BSD-2-Clause."
+  },
+  {
+   "id": "libssh2",
+   "name": "libssh2",
+   "version": "1.11.1",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Sara Golemon, Daniel Stenberg and the libssh2 contributors",
+   "quelle": "https://libssh2.org",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libtasn1",
+   "name": "libtasn1",
+   "version": "4.21.0",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "Free Software Foundation, Inc.",
+   "quelle": "https://www.gnu.org/software/libtasn1/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "The library is LGPL; the package's tools are GPL and are not bundled."
+  },
+  {
+   "id": "libtheora",
+   "name": "libtheora",
+   "version": "1.2.0",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Xiph.Org Foundation",
+   "quelle": "https://theora.org",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libvorbis",
+   "name": "libvorbis",
+   "version": "1.3.7",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Xiph.Org Foundation",
+   "quelle": "https://xiph.org/vorbis/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libvpx",
+   "name": "libvpx",
+   "version": "1.16.0",
+   "spdx": "BSD-3-Clause",
+   "urheber": "The WebM Project authors",
+   "quelle": "https://www.webmproject.org/code/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "libxml2",
+   "name": "libxml2",
+   "version": "2.15.3",
+   "spdx": "MIT",
+   "urheber": "Daniel Veillard and the libxml2 contributors",
+   "quelle": "https://gitlab.gnome.org/GNOME/libxml2",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "MIT.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "live555",
+   "name": "LIVE555 Streaming Media",
+   "version": "2016.10.21",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "Live Networks, Inc.",
+   "quelle": "http://www.live555.com/liveMedia/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "mpg123",
+   "name": "mpg123",
+   "version": "1.33.6",
+   "spdx": "LGPL-2.1-only",
+   "urheber": "Michael Hipp and others",
+   "quelle": "https://www.mpg123.de",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "openapv",
+   "name": "OpenAPV",
+   "version": "0.3.0.0",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Samsung Electronics Co., Ltd.",
+   "quelle": "https://github.com/AcademySoftwareFoundation/openapv",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "opencv",
+   "name": "OpenCV",
+   "version": "4.4.0",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Intel Corporation, Willow Garage, Itseez and the OpenCV contributors",
+   "quelle": "https://opencv.org",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "Only the modules core, imgproc, imgcodecs, features2d, calib3d, flann and objdetect are built in."
+  },
+  {
+   "id": "openjpeg",
+   "name": "OpenJPEG",
+   "version": "2.5.4",
+   "spdx": "BSD-2-Clause",
+   "urheber": "Université catholique de Louvain; Professor Benoit Macq; and others (see upstream LICENSE)",
+   "quelle": "https://www.openjpeg.org",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-2-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "opus",
+   "name": "Opus",
+   "version": "1.6.1",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Xiph.Org Foundation, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon",
+   "quelle": "https://opus-codec.org",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "protobuf",
+   "name": "Protocol Buffers",
+   "version": "3.21.1",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Google Inc.",
+   "quelle": "https://github.com/protocolbuffers/protobuf",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "Not in the tvOS slice."
+  },
+  {
+   "id": "rnnoise",
+   "name": "RNNoise",
+   "version": "0.1.1",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Mozilla; Jean-Marc Valin; Xiph.Org Foundation",
+   "quelle": "https://gitlab.xiph.org/xiph/rnnoise",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "soxr",
+   "name": "SoX Resampler (libsoxr)",
+   "version": "0.1.3",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "robs@users.sourceforge.net",
+   "quelle": "https://sourceforge.net/projects/soxr/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "spatialaudio",
+   "name": "libspatialaudio",
+   "version": "0.3.0",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "Videolabs and the libspatialaudio authors",
+   "quelle": "https://github.com/videolabs/libspatialaudio",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "speex",
+   "name": "Speex and SpeexDSP",
+   "version": "1.2.1",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Xiph.Org Foundation; Jean-Marc Valin",
+   "quelle": "https://www.speex.org",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "taglib",
+   "name": "TagLib",
+   "version": "2.3",
+   "spdx": "LGPL-2.1-only",
+   "urheber": "Scott Wheeler, Lukáš Lalinský and the TagLib contributors",
+   "quelle": "https://taglib.org",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "TagLib is available under LGPL-2.1 or MPL-1.1; Swiftly uses it under LGPL-2.1."
+  },
+  {
+   "id": "twolame",
+   "name": "TwoLAME",
+   "version": "0.4.0",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "The TwoLAME project",
+   "quelle": "https://www.twolame.org",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "Not in the macOS slice."
+  },
+  {
+   "id": "pupnp",
+   "name": "libupnp (pupnp)",
+   "version": "1.14.31",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Intel Corporation, Ricardo Rosales Hernandez, Todd Carmichael, Marcelo Roberto Jimenez and others",
+   "quelle": "https://pupnp.github.io/pupnp/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "pruefen": "Not verified against the linker that libupnp is linked into the shipped VLCKit; source is in the contrib tree."
+  },
+  {
+   "id": "zlib",
+   "name": "zlib",
+   "version": "1.3.2",
+   "spdx": "Zlib",
+   "urheber": "Jean-loup Gailly and Mark Adler",
+   "quelle": "https://zlib.net",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "Zlib.txt"
+   ],
+   "gruppe": "frueher-in-vlckit"
+  },
+  {
+   "id": "zvbi",
+   "name": "ZVBI (libzvbi)",
+   "version": "0.2.44",
+   "spdx": "LGPL-2.0-or-later AND GPL-2.0-or-later AND BSD-2-Clause AND MIT",
+   "urheber": "Michael H. Schimek, Iñaki García Etxebarria, Martin Buck, Edgar Toernig, Paul Ortyl and others",
+   "quelle": "https://github.com/zapping-vbi/zvbi",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "Mixed licensing; the library parts are LGPL-2.0+.",
+   "pruefen": "Check whether GPL-only files are compiled into the shipped build."
+  },
+  {
+   "id": "glslang",
+   "name": "glslang",
+   "version": "12.3.1",
+   "spdx": "BSD-3-Clause AND BSD-2-Clause AND MIT AND Apache-2.0",
+   "urheber": "The Khronos Group Inc., Google Inc., LunarG, NVIDIA, Advanced Micro Devices and others",
+   "quelle": "https://github.com/KhronosGroup/glslang",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "BSD-3-Clause.txt",
+    "BSD-2-Clause.txt",
+    "MIT.txt",
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "Individual files carry different licenses; see LICENSE.txt upstream.",
+   "pruefen": "Breakdown of per-file licenses not verified."
+  },
+  {
+   "id": "glad",
+   "name": "glad",
+   "version": "2.0.4",
+   "spdx": "MIT",
+   "urheber": "David Herberth",
+   "quelle": "https://github.com/Dav1dde/glad",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos"
+   ],
+   "texte": [
+    "MIT.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "Generated OpenGL loader used by VLC's video output."
+  },
+  {
+   "id": "libaom",
+   "name": "AOMedia AV1 (libaom)",
+   "version": "3.14.1",
+   "spdx": "BSD-2-Clause",
+   "urheber": "Alliance for Open Media",
+   "quelle": "https://aomedia.googlesource.com/aom/",
+   "plattformen": [
+    "macos"
+   ],
+   "texte": [
+    "BSD-2-Clause.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "macOS slice only. Used together with the AOM Patent License 1.0 of the upstream project.",
+   "pruefen": "Present in the macOS contrib tree only; verify that it is linked."
+  },
+  {
+   "id": "libiconv",
+   "name": "GNU libiconv",
+   "version": "1.18",
+   "spdx": "LGPL-2.0-or-later",
+   "urheber": "Free Software Foundation, Inc.",
+   "quelle": "https://www.gnu.org/software/libiconv/",
+   "plattformen": [
+    "macos"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "frueher-in-vlckit",
+   "notiz": "macOS slice only.",
+   "pruefen": "Present in the macOS contrib tree only (libiconv.a); verify that it is linked and the exact license wording (LGPL-2.0+ vs 2.1+)."
+  },
+  {
+   "id": "coil",
+   "name": "Coil",
+   "version": "3.7.0",
+   "spdx": "Apache-2.0",
+   "urheber": "Coil Contributors",
+   "quelle": "https://github.com/coil-kt/coil",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "zxing",
+   "name": "ZXing core",
+   "version": "3.5.3",
+   "spdx": "Apache-2.0",
+   "urheber": "ZXing authors",
+   "quelle": "https://github.com/zxing/zxing",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "okhttp",
+   "name": "OkHttp and Okio",
+   "version": "OkHttp 4.12.1, Okio 3.18.2",
+   "spdx": "Apache-2.0",
+   "urheber": "Square, Inc.",
+   "quelle": "https://square.github.io/okhttp/",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "lottie-android",
+   "name": "Lottie for Android",
+   "version": "6.5.2",
+   "spdx": "Apache-2.0",
+   "urheber": "Airbnb, Inc.",
+   "quelle": "https://github.com/airbnb/lottie-android",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "kotlin",
+   "name": "Kotlin standard library, kotlinx.coroutines, kotlinx.serialization core and atomicfu",
+   "version": "Kotlin 2.5.0; coroutines 1.10.2; serialization core 1.7.3; atomicfu 0.28.0",
+   "spdx": "Apache-2.0",
+   "urheber": "JetBrains s.r.o. and Kotlin Programming Language contributors",
+   "quelle": "https://kotlinlang.org",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "androidx",
+   "name": "AndroidX (core, lifecycle, activity and the libraries they need) and Jetpack Compose (ui, foundation, material3)",
+   "version": "core 1.19.1, lifecycle 2.11.0, activity 1.13.0; Compose 1.13.1 and material3 1.5.0 (BOM 2026.12.00)",
+   "spdx": "Apache-2.0",
+   "urheber": "The Android Open Source Project",
+   "quelle": "https://developer.android.com/jetpack/androidx",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "androidx-player",
+   "name": "AndroidX for Swiftly Player (tvprovider, browser, metrics-performance)",
+   "version": "tvprovider 1.0.0, browser 1.8.0, metrics-performance 1.0.0",
+   "spdx": "Apache-2.0",
+   "urheber": "The Android Open Source Project",
+   "quelle": "https://developer.android.com/jetpack/androidx",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "compose-multiplatform",
+   "name": "Compose Multiplatform (Android artifacts, via Haze and Coil)",
+   "version": "1.13.0",
+   "spdx": "Apache-2.0",
+   "urheber": "JetBrains s.r.o. and the Compose Multiplatform Team",
+   "quelle": "https://github.com/JetBrains/compose-multiplatform",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "haze",
+   "name": "Haze (blur behind glass)",
+   "version": "2.2.0",
+   "spdx": "Apache-2.0",
+   "urheber": "Chris Banes",
+   "quelle": "https://github.com/chrisbanes/haze",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "accompanist",
+   "name": "Accompanist Drawable Painter (via Coil)",
+   "version": "0.37.3",
+   "spdx": "Apache-2.0",
+   "urheber": "Google",
+   "quelle": "https://github.com/google/accompanist",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "jna",
+   "name": "Java Native Access (JNA) with libffi",
+   "version": "5.19.1",
+   "spdx": "(Apache-2.0 OR LGPL-2.1-or-later) AND MIT",
+   "urheber": "Timothy Wall, Matthias Bläsing and the JNA contributors; libffi: Anthony Green, Red Hat, Inc and others",
+   "quelle": "https://github.com/java-native-access/jna",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt",
+    "MIT-libffi.txt"
+   ],
+   "gruppe": "app",
+   "notiz": "Loads the Rust core. JNA may be used under either of its two licenses; Swiftly uses it under Apache-2.0. Its native library (libjnidispatch.so) contains libffi (MIT)."
+  },
+  {
+   "id": "java-annotations",
+   "name": "JSpecify and JetBrains annotations, Guava ListenableFuture (via AndroidX and Kotlin)",
+   "version": "JSpecify 1.0.0; JetBrains annotations 23.0.0; ListenableFuture 1.0",
+   "spdx": "Apache-2.0",
+   "urheber": "The JSpecify authors; JetBrains s.r.o.; The Guava Authors",
+   "quelle": "https://github.com/jspecify/jspecify",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app"
+  },
+  {
+   "id": "play-review",
+   "name": "Google Play In-App Review (review-ktx)",
+   "version": "2.0.2",
+   "spdx": "LicenseRef-Google-Play-Terms",
+   "urheber": "Google LLC",
+   "quelle": "https://developer.android.com/guide/playcore/in-app-review",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [],
+   "gruppe": "app",
+   "notiz": "Proprietary, under Google's terms for the Play Core SDK.",
+   "pruefen": "Check in part 2 whether it is in non-Play builds and what text to show."
+  },
+  {
+   "id": "play-billing",
+   "name": "Google Play Billing Library",
+   "version": "9.1.0",
+   "spdx": "LicenseRef-Android-SDK-License",
+   "urheber": "Google LLC",
+   "quelle": "https://developer.android.com/google/play/billing",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [],
+   "gruppe": "app",
+   "notiz": "Only in the version from Google Play. Not free software: under Google's Android Software Development Kit License (https://developer.android.com/studio/terms.html)."
+  },
+  {
+   "id": "play-services",
+   "name": "Google Play services client libraries (base, basement, tasks, location, places-placereport)",
+   "version": "base 18.5.0, basement 18.9.0, tasks 18.2.0, location 19.0.0, places-placereport 17.0.0",
+   "spdx": "LicenseRef-Android-SDK-License",
+   "urheber": "Google LLC",
+   "quelle": "https://developers.google.com/android/guides/setup",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [],
+   "gruppe": "app",
+   "notiz": "Not free software: under Google's Android Software Development Kit License (https://developer.android.com/studio/terms.html). They come with the In-App Review and Billing libraries."
+  },
+  {
+   "id": "google-transport",
+   "name": "Google data transport and Firebase encoders (used by Play Billing)",
+   "version": "transport 3.1.8, encoders 17.0.0",
+   "spdx": "Apache-2.0",
+   "urheber": "Google LLC",
+   "quelle": "https://github.com/firebase/firebase-android-sdk",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app",
+   "notiz": "Only in the version from Google Play."
+  },
+  {
+   "id": "swift-java",
+   "name": "swift-java (swiftkit-core, JNI bridge) and the Swift runtime on Android",
+   "version": "swift-java 0.6.0; swiftkit-core without a fixed version in Gradle",
+   "spdx": "Apache-2.0",
+   "urheber": "Apple Inc. and the Swift.org project authors",
+   "quelle": "https://github.com/swiftlang/swift-java",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app",
+   "notiz": "The Swift runtime and Foundation are Apache-2.0 with the Runtime Library Exception.",
+   "pruefen": "Package.resolved also lists swift-collections 1.6.0, swift-log 1.15.1, swift-system 1.8.1, swift-java-jni-core 0.5.1, swift-subprocess 0.4.0, swift-syntax 603.0.2, swift-argument-parser 1.8.2 (Apache-2.0); which of them reach the app: part 2."
+  },
+  {
+   "id": "media3",
+   "name": "Android: Media3 / ExoPlayer (media3-exoplayer, media3-ui, media3-decoder; the only player engine on Android)",
+   "version": "1.9.4",
+   "spdx": "Apache-2.0",
+   "urheber": "The Android Open Source Project",
+   "quelle": "https://github.com/androidx/media",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "player",
+   "notiz": "The only player engine on Android and Android TV: it plays through the device's own decoders, with Swiftly's own FFmpeg audio decoders (listed below). The Jellyfin build of the FFmpeg extension (org.jellyfin.media3:media3-ffmpeg-decoder) is published under the GPL-3.0 and is deliberately not included."
+  },
+  {
+   "id": "ffmpeg-android",
+   "name": "Android: FFmpeg audio decoders for Media3 (libavcodec, libavutil, libswresample as separate shared libraries; extension decoder_ffmpeg)",
+   "version": "FFmpeg 6.0.1; Media3 decoder_ffmpeg 1.9.4",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "FFmpeg developers; the Android Open Source Project (decoder_ffmpeg, Apache-2.0)",
+   "quelle": "https://ffmpeg.org/releases/ffmpeg-6.0.1.tar.xz",
+   "plattformen": [
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "player",
+   "notiz": "Built by Swiftly without patches from the official release tarball, without --enable-gpl, --enable-version3 and --enable-nonfree, as separate shared libraries (libavcodec.so, libavutil.so, libswresample.so, in the app's lib folder) so you can replace them with your own build of the same FFmpeg version. Decoders only: ac3 eac3 truehd mlp dca flac opus vorbis aac mp3 alac. Script and exact configuration: Werkzeuge/media3-ffmpeg-bauen.sh in the repository. Source offer: the complete source is the tarball linked here plus the script and configuration in the repository (https://github.com/paulherter/swiftly-player); on request we also send it on a data medium. To use your own build, build FFmpeg 6.0.1 with the same configuration and put your libavcodec.so, libavutil.so and libswresample.so into the app's lib folder (repack and sign the app from the published source)."
+  },
+  {
+   "id": "gtk4",
+   "name": "GTK 4 and its libraries (GLib, Pango, Cairo, GdkPixbuf, HarfBuzz, FreeType, libpng and others)",
+   "version": "bundled GTK 4 runtime (gvsbuild) on Windows; system library on Linux",
+   "spdx": "LGPL-2.1-or-later",
+   "urheber": "The GTK Team, The GNOME Project and the authors of the bundled libraries",
+   "quelle": "https://www.gtk.org",
+   "plattformen": [
+    "windows",
+    "linux"
+   ],
+   "texte": [
+    "LGPL-2.1-or-later.txt"
+   ],
+   "gruppe": "app",
+   "notiz": "Every bundled library carries its own license, mostly LGPL-2.1+, MIT or BSD.",
+   "pruefen": "Windows bundles the DLLs of the gvsbuild release after removing unused ones; list them in part 2."
+  },
+  {
+   "id": "swift-runtime",
+   "name": "Swift runtime and Foundation",
+   "version": "version of the toolchain used",
+   "spdx": "Apache-2.0",
+   "urheber": "Apple Inc. and the Swift.org project authors",
+   "quelle": "https://www.swift.org",
+   "plattformen": [
+    "windows",
+    "linux",
+    "android",
+    "androidtv"
+   ],
+   "texte": [
+    "Apache-2.0.txt"
+   ],
+   "gruppe": "app",
+   "notiz": "With the Runtime Library Exception.",
+   "pruefen": "Foundation brings libxml2 (MIT), libcurl (curl license) and ICU (Unicode-3.0); list in part 2."
+  },
+  {
+   "id": "rlottie",
+   "name": "rlottie",
+   "version": "current main branch at build time (Werkzeuge/rlottie-build.sh)",
+   "spdx": "MIT",
+   "urheber": "Samsung Electronics Co., Ltd. and the rlottie authors",
+   "quelle": "https://github.com/Samsung/rlottie",
+   "plattformen": [
+    "windows",
+    "linux"
+   ],
+   "texte": [
+    "MIT.txt"
+   ],
+   "gruppe": "app",
+   "notiz": "Some parts (for example freetype excerpts, pixman) carry other licenses upstream.",
+   "pruefen": "Check in part 2."
+  },
+  {
+   "id": "epoxy",
+   "name": "libepoxy",
+   "version": "system library",
+   "spdx": "MIT",
+   "urheber": "The Khronos Group Inc., Intel Corporation and the libepoxy authors",
+   "quelle": "https://github.com/anholt/libepoxy",
+   "plattformen": [
+    "linux",
+    "windows"
+   ],
+   "texte": [
+    "MIT.txt"
+   ],
+   "gruppe": "app",
+   "pruefen": "Check in part 2 whether it ships on Windows."
+  },
+  {
+   "id": "symphonia",
+   "name": "Symphonia",
+   "version": "0.6.1",
+   "spdx": "MPL-2.0",
+   "urheber": "Philip Deljanov and contributors",
+   "quelle": "https://github.com/pdeljanov/Symphonia",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos",
+    "android",
+    "androidtv",
+    "windows",
+    "linux"
+   ],
+   "texte": [
+    "MPL-2.0.txt"
+   ],
+   "gruppe": "musik",
+   "notiz": "Swiftly Music only: reads FLAC, ALAC, MP3, AAC, Vorbis, WAV and AIFF. Used unchanged; the source of this version is on crates.io (symphonia 0.6.1 and its symphonia-* crates)."
+  },
+  {
+   "id": "libopus",
+   "name": "libopus",
+   "version": "1.6.1 (built through opusic-sys 0.7.9)",
+   "spdx": "BSD-3-Clause",
+   "urheber": "Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon",
+   "quelle": "https://opus-codec.org",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos",
+    "android",
+    "androidtv",
+    "windows",
+    "linux"
+   ],
+   "texte": [
+    "BSD-3-Clause-Opus.txt"
+   ],
+   "gruppe": "musik",
+   "notiz": "Swiftly Music only: decodes Opus. opusic-sys is BSD-3-Clause; the adapter symphonia-adapter-libopus 0.3.0 is MIT or Apache-2.0."
+  },
+  {
+   "id": "navidrome-logo",
+   "name": "Navidrome logo",
+   "version": "navidrome-logo.svg of navidrome/website 9cb5397",
+   "spdx": "LicenseRef-Navidrome-Brand",
+   "lizenz": "Navidrome Name and Logo Guidelines",
+   "urheber": "The Navidrome project",
+   "quelle": "https://www.navidrome.org/brand/",
+   "plattformen": [
+    "ios",
+    "ipados",
+    "macos",
+    "tvos",
+    "android",
+    "androidtv",
+    "windows",
+    "linux"
+   ],
+   "texte": [],
+   "gruppe": "musik",
+   "notiz": "Used unmodified, only scaled, where it stands for a Navidrome server, as the project's Name and Logo Guidelines allow. Swiftly Music is an independent third-party client. It is not affiliated with or endorsed by the Navidrome project."
+  }
+ ]
+}

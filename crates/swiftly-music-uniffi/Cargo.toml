@@ -1,0 +1,61 @@
+[package]
+name = "swiftly-music-uniffi"
+description = "The exported UniFFI surface of the Swiftly Music core (Swift and Kotlin bindings)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["staticlib", "cdylib", "lib"]
+
+[features]
+# Simulator proof hooks (APPLE_CORE_FEATURES=test-hooks); the normal core is built without them.
+test-hooks = ["swiftly-audio/test-hooks"]
+# Empty: `PcmReader::pull_bytes` is in every core now. The Android build scripts still name it.
+pcm-bytes = []
+# Connecting devices to a support, the same features as in `swiftly-uniffi`. Off: nothing of it is compiled in. A release
+# build with it needs the real public key (compile-time lock in `swiftly-licence/src/target.rs`).
+# `share`: this device connects others (Apple, Android). `share-receive`: it gets the support from another one (Android).
+share = ["dep:swiftly-licence", "swiftly-licence/give", "swiftly-l10n/share"]
+share-receive = ["share", "swiftly-licence/receive", "swiftly-l10n/share-receive"]
+# The Android app outside Google Play: no store brings it a purchase by itself.
+share-web = ["share", "swiftly-licence/web-purchase"]
+# The Mac app outside the App Store only: it gets the support from a phone.
+share-mac = ["share-receive", "swiftly-licence/outside-store"]
+
+[dependencies]
+# `tokio` makes UniFFI run exported async fns through `async-compat` (same as swiftly-uniffi, see its README).
+uniffi = { version = "0.32", features = ["tokio"] }
+async-compat = "0.2"
+tokio = { version = "1", default-features = false, features = ["sync", "time", "rt", "rt-multi-thread", "macros"] }
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+async-trait = "0.1"
+serde_json = "1"
+swiftly-accounts = { path = "../swiftly-accounts" }
+# `opus`: libopus (BSD-3-Clause), built from source by cmake for every target; Android needs ANDROID_NDK_HOME for it.
+swiftly-audio = { path = "../swiftly-audio", default-features = false, features = ["net", "opus"] }
+swiftly-images = { path = "../swiftly-images" }
+swiftly-l10n = { path = "../swiftly-l10n" }
+swiftly-library = { path = "../swiftly-library" }
+swiftly-licence = { path = "../swiftly-licence", optional = true }
+swiftly-music = { path = "../swiftly-music" }
+swiftly-music-vm = { path = "../swiftly-music-vm" }
+swiftly-net = { path = "../swiftly-net", default-features = false }
+swiftly-queue = { path = "../swiftly-queue" }
+swiftly-rules = { path = "../swiftly-rules" }
+swiftly-runtime = { path = "../swiftly-runtime" }
+swiftly-settings = { path = "../swiftly-settings" }
+swiftly-support = { path = "../swiftly-support" }
+futures-executor = "0.3"
+workspace-hack = { version = "0.1", path = "../../workspace-hack" }
+
+[dev-dependencies]
+swiftly-jellyfin = { path = "../swiftly-jellyfin" }
+# The live timing test against the public demo servers (reqwest transport).
+swiftly-net = { path = "../swiftly-net" }
+tokio = { version = "1", default-features = false, features = ["rt", "macros", "time", "sync", "net", "io-util", "test-util"] }
+
+[lints]
+workspace = true

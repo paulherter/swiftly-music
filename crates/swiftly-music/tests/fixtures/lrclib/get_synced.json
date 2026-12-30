@@ -1,0 +1,11 @@
+{
+ "id": 11,
+ "name": "Nachtfahrt",
+ "trackName": "Nachtfahrt",
+ "artistName": "Lina Brenner",
+ "albumName": "Nachtfahrt",
+ "duration": 214.0,
+ "instrumental": false,
+ "plainLyrics": "Die Stadt geht aus, Laterne für Laterne\nund du drehst das Radio lauter\nHalt nicht an, die Straße kennt den Weg\nwir sind schneller als der Morgen",
+ "syncedLyrics": "[ar:Lina Brenner]\n[ti:Nachtfahrt]\n[00:00.00] Die Stadt geht aus, Laterne für Laterne\n[00:04.20] und du drehst das Radio lauter\n[00:09.05] Halt nicht an, die Straße kennt den Weg\n[00:13.80] wir sind schneller als der Morgen"
+}

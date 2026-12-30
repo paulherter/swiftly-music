@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Swiftly Music
+GenericName=Music Player
+GenericName[de]=Musikplayer
+Comment=Your music from your own server
+Comment[de]=Deine Musik vom eigenen Server
+Exec=swiftly-music
+Icon=swiftly-music
+Terminal=false
+Categories=AudioVideo;Audio;Player;Music;
+Keywords=Music;Audio;Jellyfin;Navidrome;Subsonic;Streaming;
+StartupNotify=true
+StartupWMClass=de.paulherter.swiftly.music

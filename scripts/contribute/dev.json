@@ -1,0 +1,389 @@
+{
+ "name": "Swiftly Music",
+ "program": "swiftly-music",
+ "ask": "https://github.com/paulherter/swiftly-music/issues/new/choose",
+ "help_page": "https://github.com/paulherter/swiftly-music/blob/main/Documentation/Building.md#if-it-does-not-start",
+ "first_build": "The first build also builds every library. That takes from a few minutes on a fast computer to half an hour on an old one; later builds take seconds.",
+ "env": {
+  "SWIFTLY_DEFAULT_LOCALE": "en"
+ },
+ "space_gb": 10,
+ "first_on": {
+  "mac": "apple"
+ },
+ "not_built_on": {
+  "mac": [
+   "swiftly-music-desktop"
+  ]
+ },
+ "groups": {
+  "Start here": [
+   "doctor",
+   "run",
+   "demo"
+  ],
+  "Other devices": [
+   "android",
+   "iphone",
+   "ipad",
+   "appletv",
+   "mac"
+  ],
+  "Your change": [
+   "check",
+   "test",
+   "picture",
+   "texts"
+  ],
+  "A server to try things with": [
+   "server"
+  ]
+ },
+ "commands": {
+  "doctor": {
+   "options": [
+    "./dev doctor android    the parts for Android; on a Mac also: apple"
+   ],
+   "say": "look what is missing on this computer, and how to get it"
+  },
+  "run": {
+   "say": "start the real app; it asks for your server",
+   "not_on": {
+    "mac": "The app for Windows and Linux cannot be built on a Mac yet. On a Mac use ./dev iphone, ./dev ipad or ./dev appletv. For invented albums start ./dev server in a second terminal and sign in with what it prints."
+   },
+   "needs": [
+    "compiler",
+    "cmake",
+    "nasm",
+    "fontconfig",
+    "alsa",
+    "rust",
+    "space",
+    "screen"
+   ],
+   "env": {
+    "SWIFTLY_CONFIG_DIR": "build/profile"
+   },
+   "build": [
+    "cargo",
+    "build",
+    "-p",
+    "swiftly-music-desktop"
+   ],
+   "say_before": [
+    "",
+    "The app opens now. Its messages appear here; close its window to come back."
+   ],
+   "run": [
+    [
+     "cargo",
+     "run",
+     "-q",
+     "-p",
+     "swiftly-music-desktop"
+    ]
+   ]
+  },
+  "demo": {
+   "say": "the same, with a small server with invented albums beside it",
+   "not_on": {
+    "mac": "The app for Windows and Linux cannot be built on a Mac yet. On a Mac use ./dev iphone, ./dev ipad or ./dev appletv. For invented albums start ./dev server in a second terminal and sign in with what it prints."
+   },
+   "needs": [
+    "compiler",
+    "cmake",
+    "nasm",
+    "fontconfig",
+    "alsa",
+    "rust",
+    "space",
+    "screen"
+   ],
+   "env": {
+    "SWIFTLY_CONFIG_DIR": "build/profile"
+   },
+   "build": [
+    "cargo",
+    "build",
+    "-p",
+    "swiftly-music-desktop"
+   ],
+   "beside": [
+    "{python}",
+    "Werkzeuge/music-fixture-server.py",
+    "--lyrics"
+   ],
+   "beside_port": 47533,
+   "say_before": [
+    "",
+    "The app opens now. Its messages appear here; close its window to come back.",
+    "Sign in once: Navidrome, address http://127.0.0.1:47533, user fixture, password fixture."
+   ],
+   "run": [
+    [
+     "cargo",
+     "run",
+     "-q",
+     "-p",
+     "swiftly-music-desktop"
+    ]
+   ]
+  },
+  "android": {
+   "say": "build the app and open it on your phone, TV or emulator"
+  },
+  "iphone": {
+   "say": "build the app and open it in the iPhone simulator"
+  },
+  "ipad": {
+   "say": "the same for the iPad"
+  },
+  "appletv": {
+   "say": "the same for the Apple TV"
+  },
+  "check": {
+   "options": [
+    "./dev check --known    also the older findings, with their places"
+   ],
+   "say": "the quick check before a pull request: design, texts, layout of the code"
+  },
+  "test": {
+   "options": [
+    "./dev test --list     only name them"
+   ],
+   "say": "run only the tests that belong to your change"
+  },
+  "picture": {
+   "say": "save a picture of Home with invented albums, without opening a window",
+   "not_on": {
+    "mac": "The app for Windows and Linux cannot be built on a Mac yet. On a Mac use ./dev iphone, ./dev ipad or ./dev appletv. For invented albums start ./dev server in a second terminal and sign in with what it prints."
+   },
+   "file_argument": "build/picture.png",
+   "needs": [
+    "compiler",
+    "cmake",
+    "nasm",
+    "fontconfig",
+    "alsa",
+    "rust",
+    "space"
+   ],
+   "env": {
+    "SWIFTLY_CONFIG_DIR": "build/pictures",
+    "SWIFTLY_MUTE": "1",
+    "SWIFTLY_MUSIC_PROOF": "http://127.0.0.1:47533",
+    "SWIFTLY_MUSIC_PROOF_PNG": "{file}",
+    "SWIFTLY_MUSIC_PROOF_SIZE": "1280x800"
+   },
+   "build": [
+    "cargo",
+    "build",
+    "-p",
+    "swiftly-music-desktop"
+   ],
+   "beside": [
+    "{python}",
+    "Werkzeuge/music-fixture-server.py",
+    "--lyrics"
+   ],
+   "beside_port": 47533,
+   "run": [
+    [
+     "cargo",
+     "run",
+     "-q",
+     "-p",
+     "swiftly-music-desktop"
+    ]
+   ],
+   "say_after": [
+    "",
+    "The picture is {file}"
+   ]
+  },
+  "texts": {
+   "say": "after a change in translations/: write the files the apps read, and check them",
+   "needs": [
+    "compiler",
+    "rust"
+   ],
+   "run": [
+    [
+     "cargo",
+     "run",
+     "--locked",
+     "-q",
+     "-p",
+     "swiftly-l10n",
+     "--features",
+     "supporter-key",
+     "--bin",
+     "l10n",
+     "--",
+     "generate"
+    ],
+    [
+     "cargo",
+     "run",
+     "--locked",
+     "-q",
+     "-p",
+     "swiftly-l10n",
+     "--features",
+     "supporter-key",
+     "--bin",
+     "l10n",
+     "--",
+     "check"
+    ]
+   ],
+   "mark": [
+    "cargo",
+    "run",
+    "--locked",
+    "-q",
+    "-p",
+    "swiftly-l10n",
+    "--features",
+    "supporter-key",
+    "--bin",
+    "l10n",
+    "--",
+    "fill",
+    "--mark-fresh",
+    "{language}"
+   ]
+  },
+  "server": {
+   "say": "start a small server with invented albums; sign in to it from any app",
+   "say_before": [
+    "",
+    "Address http://127.0.0.1:47533 (from the Android emulator http://10.0.2.2:47533), kind Navidrome, user fixture, password fixture.",
+    "It runs until you press Ctrl+C. Open a second terminal for the app."
+   ],
+   "run": [
+    [
+     "{python}",
+     "Werkzeuge/music-fixture-server.py",
+     "--lyrics"
+    ]
+   ]
+  },
+  "mac": {
+   "say": "build the Mac app and open it"
+  }
+ },
+ "needs": {
+  "app": {
+   "say": "the app",
+   "next": "./dev run",
+   "parts": [
+    "git",
+    "compiler",
+    "cmake",
+    "nasm",
+    "fontconfig",
+    "alsa",
+    "curl",
+    "rust",
+    "space",
+    "screen"
+   ]
+  },
+  "android": {
+   "say": "Android and Android TV",
+   "next": "./dev android",
+   "parts": [
+    "git",
+    "rust",
+    "cmake",
+    "sdk",
+    "java",
+    "ndk",
+    "android-targets",
+    "cargo-ndk"
+   ]
+  },
+  "apple": {
+   "say": "iPhone, iPad and Apple TV",
+   "next": "./dev iphone",
+   "parts": [
+    "a-mac",
+    "git",
+    "xcode",
+    "brew",
+    "xcodegen",
+    "cmake",
+    "rust",
+    "apple-targets"
+   ]
+  }
+ },
+ "android": {
+  "app": "de.paulherter.swiftly.music",
+  "core": [
+   "Werkzeuge/rust-kern-android.sh",
+   "all",
+   "music"
+  ],
+  "core_file": "build/android-core/music/jniLibs/{abi}/libswiftly_music_uniffi.so",
+  "core_from": [
+   "crates",
+   "Cargo.lock"
+  ],
+  "install": [
+   "./gradlew",
+   "-Pswiftly.music",
+   ":music:installDebug"
+  ]
+ },
+ "apple": {
+  "project": "Swiftly.xcodeproj",
+  "mac": {
+   "spec": "project-music-apple.yml",
+   "project": "Swiftly.xcodeproj",
+   "scheme": "SwiftlyMusic-iOS",
+   "identifier": "de.paulherter.swiftly.music.selfbuilt",
+   "packages": []
+  },
+  "iphone": {
+   "scheme": "SwiftlyMusic-iOS",
+   "device": "iPhone",
+   "products": "Debug-iphonesimulator",
+   "core": "aarch64-apple-ios-sim",
+   "part": "ios-arm64-simulator"
+  },
+  "ipad": {
+   "scheme": "SwiftlyMusic-iOS",
+   "device": "iPad",
+   "products": "Debug-iphonesimulator",
+   "core": "aarch64-apple-ios-sim",
+   "part": "ios-arm64-simulator"
+  },
+  "appletv": {
+   "scheme": "SwiftlyMusic-tvOS",
+   "device": "Apple TV",
+   "products": "Debug-appletvsimulator",
+   "core": "aarch64-apple-tvos-sim",
+   "part": "tvos-arm64-simulator"
+  },
+  "cores": [
+   {
+    "which": [
+     "--core",
+     "music"
+    ],
+    "crate": "swiftly-music-uniffi",
+    "library": "libswiftly_music_uniffi.a",
+    "framework": "Packages/SwiftlyMusicCore/SwiftlyMusicCoreFFI.xcframework"
+   }
+  ],
+  "make_project": [
+   "xcodegen",
+   "generate",
+   "--quiet",
+   "--spec",
+   "project-music-apple.yml"
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+../../../SwiftlyMusicCore/Sources/SwiftlyMusicCore/DownloadRules.swift

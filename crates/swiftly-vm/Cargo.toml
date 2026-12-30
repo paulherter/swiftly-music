@@ -1,0 +1,64 @@
+[package]
+name = "swiftly-vm"
+description = "View models of the Swiftly core: versioned parts, intents and change notification; first screen: HomeVm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+swiftly-model = { path = "../swiftly-model" }
+swiftly-livetv = { path = "../swiftly-livetv" }
+swiftly-jellyfin = { path = "../swiftly-jellyfin", default-features = false }
+swiftly-engine-client = { path = "../swiftly-engine-client" }
+swiftly-library = { path = "../swiftly-library" }
+swiftly-cache = { path = "../swiftly-cache" }
+swiftly-net = { path = "../swiftly-net", default-features = false }
+swiftly-l10n = { path = "../swiftly-l10n" }
+swiftly-images = { path = "../swiftly-images" }
+swiftly-rules = { path = "../swiftly-rules" }
+swiftly-playback = { path = "../swiftly-playback" }
+swiftly-plex = { path = "../swiftly-plex", default-features = false }
+swiftly-settings = { path = "../swiftly-settings" }
+swiftly-accounts = { path = "../swiftly-accounts" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+swiftly-downloads = { path = "../swiftly-downloads" }
+swiftly-seerr = { path = "../swiftly-seerr" }
+swiftly-sync = { path = "../swiftly-sync" }
+swiftly-support = { path = "../swiftly-support" }
+futures-util = { version = "0.3", default-features = false, features = ["alloc", "std"] }
+swiftly-runtime = { path = "../swiftly-runtime" }
+workspace-hack = { version = "0.1", path = "../../workspace-hack" }
+
+[dev-dependencies]
+swiftly-test-support = { path = "../swiftly-test-support" }
+# The catalogue guards want every text of the sources; the Play core builds `swiftly-l10n` without the direct-only ones
+# and without those of connecting devices.
+swiftly-l10n = { path = "../swiftly-l10n", features = ["share-receive", "supporter-key"] }
+futures-executor = { version = "0.3", features = ["thread-pool"] }
+# The Seerr sign-in against real local services: the default transport and a local https service.
+swiftly-net = { path = "../swiftly-net", features = ["reqwest"] }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "aws_lc_rs", "pem"] }
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
+proptest = "1"
+serde_json = "1"
+tokio = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "time", "sync"] }
+
+# Engine comparison for the JSON decode (`cargo bench -p swiftly-vm --bench json_engines`); adopted
+# only if clearly faster with equal output.
+sonic-rs = "0.5"
+simd-json = "0.19"
+
+[features]
+# Wall-clock guards (real timers, 100 000-event soak): ~35 s in a debug build. Run once per merge round with
+# `cargo test -p swiftly-vm --features slow-tests`.
+slow-tests = []
+
+# Model checking of the lock-heavy internals: RUSTFLAGS="--cfg swiftly_loom" cargo test -p swiftly-vm --lib loom_
+[target.'cfg(swiftly_loom)'.dependencies]
+loom = { version = "0.7", features = ["futures"] }
+
+[lints]
+workspace = true
