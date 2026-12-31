@@ -43,3 +43,4 @@ One table, one line per entry. The website and GitHub read this file.
 | SM-009 | feature | idea |  | all devices | Play on Chromecast |  | the team |
 | SM-010 | feature | idea |  | all devices | Download your whole library at once |  | the team |
 | SM-011 | feature | idea |  | all devices | Find your server at home and on the go | One server, two addresses. | the team |
+| SM-022 | feature | idea |  | all devices | Start a mix from a song or an artist | Plays similar songs from your library. | Fix.IT |
