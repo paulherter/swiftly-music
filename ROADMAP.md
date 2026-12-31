@@ -32,6 +32,9 @@ One table, one line per entry. The website and GitHub read this file.
 | SM-005 | feature | beta | 1.0.0 Beta 1 | all devices | The player takes its color from the cover |  | the team |
 | SM-006 | feature | beta | 1.0.0 Beta 1 | all devices | Mixes from your own music |  | the team |
 | SM-007 | feature | beta | 1.0.0 Beta 1 | all devices | Several servers and accounts side by side |  | the team |
+| SM-020 | change | planned |  | all devices | Faster with Swiftly Engine | Search and long lists take fewer calls to the server. | the team |
+| SM-019 | feature | planned |  | all devices | Charts and new music on the home page | With Swiftly Engine and music requests. | the team |
+| SM-018 | feature | planned |  | all devices | Artist pages with everything they’ve released | With Swiftly Engine. What’s missing can be requested. | the team |
 | SM-017 | bug | planned | 1.0.0 Beta 2 | Mac | A light bar shows at the top before you sign in |  | the team |
 | SM-016 | bug | planned |  | Windows | A thin white line shows below the glow on Home |  | the team |
 | SM-013 | feature | planned | 1.0.0 Beta 2 | all devices | Jump through long lists from A to Z |  | the team |
