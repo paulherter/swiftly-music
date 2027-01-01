@@ -32,6 +32,7 @@ One table, one line per entry. The website and GitHub read this file.
 | SM-005 | feature | beta | 1.0.0 Beta 1 | all devices | The player takes its color from the cover |  | the team |
 | SM-006 | feature | beta | 1.0.0 Beta 1 | all devices | Mixes from your own music |  | the team |
 | SM-007 | feature | beta | 1.0.0 Beta 1 | all devices | Several servers and accounts side by side |  | the team |
+| SM-023 | feature | planned |  | all devices | Ask for an album or song to be deleted | With Swiftly Engine. The administrator says yes or no. | the team |
 | SM-021 | bug | planned | 1.0.0 Beta 2 | all devices | Signing in with a code says Jellyfin when your server is Swiftly Engine |  | the team |
 | SM-020 | change | planned |  | all devices | Faster with Swiftly Engine | Search and long lists take fewer calls to the server. | the team |
 | SM-019 | feature | planned |  | all devices | Charts and new music on the home page | With Swiftly Engine and music requests. | the team |
